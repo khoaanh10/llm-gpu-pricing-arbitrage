@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RunPod vs Vast.ai Spot GPU Arbitrage: Reliability, Ingress &amp; Multi-GPU Pricing | AI FinOps Arbitrage</title>
+  <meta name="description" content="Live inventory breakdown comparing RunPod Community/Secure Cloud against Vast.ai decentralized spot rigs across reliability, DLPerf, and $/VRAM-GB/hr.">
+  <link rel="canonical" href="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/06-runpod-vs-vastai-spot-gpu-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RunPod vs Vast.ai Spot GPU Arbitrage: Reliability, Ingress &amp; Multi-GPU Pricing">
+  <meta property="og:description" content="Live inventory breakdown comparing RunPod Community/Secure Cloud against Vast.ai decentralized spot rigs across reliability, DLPerf, and $/VRAM-GB/hr.">
+  <meta property="og:url" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/06-runpod-vs-vastai-spot-gpu-guide.html">
+  <meta property="og:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RunPod vs Vast.ai Spot GPU Arbitrage: Reliability, Ingress &amp; Multi-GPU Pricing">
+  <meta name="twitter:description" content="Live inventory breakdown comparing RunPod Community/Secure Cloud against Vast.ai decentralized spot rigs across reliability, DLPerf, and $/VRAM-GB/hr.">
+  <meta name="twitter:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RunPod vs Vast.ai Spot GPU Arbitrage: Reliability, Ingress & Multi-GPU Pricing", "description": "Live inventory breakdown comparing RunPod Community/Secure Cloud against Vast.ai decentralized spot rigs across reliability, DLPerf, and $/VRAM-GB/hr.", "dateModified": "2026-12-17T12:33:26Z", "datePublished": "2026-12-17T12:33:26Z", "image": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png", "mainEntityOfPage": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/06-runpod-vs-vastai-spot-gpu-guide.html", "author": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}, "publisher": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Vast.ai always cheaper than RunPod?", "acceptedAnswer": {"@type": "Answer", "text": "Usually on consumer/prosumer GPUs (RTX 4090, RTX 5090) and multi-GPU rigs, though RunPod Community Cloud often matches or beats spot prices on select datacenter SKUs."}}, {"@type": "Question", "name": "What is $/VRAM-GB/hr and why track it?", "acceptedAnswer": {"@type": "Answer", "text": "It normalizes hourly rent by total gigabytes of GPU memory\u2014the primary constraint when sizing KV caches and quantized model weights."}}, {"@type": "Question", "name": "Should production inference run on spot GPUs?", "acceptedAnswer": {"@type": "Answer", "text": "Only behind stateless autoscaling replicas with fast health checks and an API fallback tier; never place single-instance stateful workloads on interruptible spot nodes."}}, {"@type": "Question", "name": "How often does GPU pricing change on Vast.ai?", "acceptedAnswer": {"@type": "Answer", "text": "Continuously via supply/demand auction dynamics, which is why our pipeline refreshes both Vast.ai and RunPod snapshots daily."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">Δ$</span>
+        <span>AI FinOps Arbitrage Terminal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#calculator-workspace">Live Calculators</a>
+        <a href="../index.html#deploy-arbitrage">Cloud Providers</a>
+        <a href="../index.html#finops-guides">All 15 Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Terminal Home</a>
+      <span>/</span>
+      <a href="../index.html#finops-guides">FinOps Guides</a>
+      <span>/</span>
+      <span>Cloud GPU Arbitrage</span>
+    </nav>
+
+    <article class="article-shell">
+      <div class="eyebrow">Cloud GPU Arbitrage &bull; 47 RunPod vs 64 Vast rigs</div>
+      <h1>RunPod vs Vast.ai Spot GPU Arbitrage: Reliability, Ingress &amp; Multi-GPU Pricing</h1>
+      <div class="article-meta">
+        <span>Data Sync: 2026-12-17T12:33:26Z</span>
+        <span>7 min read</span>
+        <span>Sources: OpenRouter, RunPod, Vast.ai</span>
+      </div>
+
+      <p>Live inventory breakdown comparing RunPod Community/Secure Cloud against Vast.ai decentralized spot rigs across reliability, DLPerf, and $/VRAM-GB/hr.</p>
+
+      <section><h2>Marketplace Architecture &amp; Pricing Spread</h2><p>Our live telemetry tracks <strong>47 RunPod SKUs</strong> and <strong>64 Vast.ai spot listings</strong>. RunPod standardizes container templates and distinguishes Community Cloud (host-operated) from Secure Cloud (Tier-3/4 audited datacenters). Vast.ai operates an open auction marketplace exposing per-host reliability scores, network bandwidth, and DLPerf telemetry.</p><div class="table-wrap"><table><thead><tr><th>Marketplace</th><th>GPU Configuration</th><th class="num">VRAM</th><th class="num">Hourly $/hr</th><th class="num">$/VRAM-GB/hr</th><th class="num">24/7 Monthly</th><th>Region</th></tr></thead><tbody><tr><td><span class="badge badge-vastai">VASTAI</span></td><td><strong>RTX 4090 (2x)</strong></td><td class="num">96.0 GB</td><td class="num">$0.882</td><td class="num">$0.0092</td><td class="num">$644</td><td>Japan, JP</td></tr><tr><td><span class="badge badge-vastai">VASTAI</span></td><td><strong>RTX 4090 (1x)</strong></td><td class="num">48.0 GB</td><td class="num">$0.442</td><td class="num">$0.0092</td><td class="num">$323</td><td>Japan, JP</td></tr><tr><td><span class="badge badge-vastai">VASTAI</span></td><td><strong>RTX 4090 (4x)</strong></td><td class="num">192.0 GB</td><td class="num">$1.769</td><td class="num">$0.0092</td><td class="num">$1,291</td><td>California, US</td></tr><tr><td><span class="badge badge-vastai">VASTAI</span></td><td><strong>RTX 4090 (2x)</strong></td><td class="num">96.0 GB</td><td class="num">$0.916</td><td class="num">$0.0095</td><td class="num">$668</td><td>China, CN</td></tr><tr><td><span class="badge badge-vastai">VASTAI</span></td><td><strong>RTX 4090 (1x)</strong></td><td class="num">48.0 GB</td><td class="num">$0.462</td><td class="num">$0.0096</td><td class="num">$337</td><td>China, CN</td></tr><tr><td><span class="badge badge-vastai">VASTAI</span></td><td><strong>RTX 4090 (2x)</strong></td><td class="num">96.0 GB</td><td class="num">$1.204</td><td class="num">$0.0125</td><td class="num">$879</td><td>Texas, US</td></tr><tr><td><span class="badge badge-vastai">VASTAI</span></td><td><strong>RTX 4090 (1x)</strong></td><td class="num">48.0 GB</td><td class="num">$0.604</td><td class="num">$0.0126</td><td class="num">$441</td><td>Texas, US</td></tr><tr><td><span class="badge badge-vastai">VASTAI</span></td><td><strong>RTX 4090 (2x)</strong></td><td class="num">48.0 GB</td><td class="num">$0.669</td><td class="num">$0.0139</td><td class="num">$488</td><td>Quebec, CA</td></tr><tr><td><span class="badge badge-vastai">VASTAI</span></td><td><strong>RTX 4090 (1x)</strong></td><td class="num">24.0 GB</td><td class="num">$0.336</td><td class="num">$0.0140</td><td class="num">$245</td><td>Quebec, CA</td></tr><tr><td><span class="badge badge-runpod">RUNPOD</span></td><td><strong>NVIDIA GeForce RTX 4090</strong></td><td class="num">24.0 GB</td><td class="num">$0.340</td><td class="num">$0.0142</td><td class="num">$248</td><td>RunPod Global Cloud</td></tr></tbody></table></div></section><section><h2>Preemption Mitigation for Spot Inference</h2><ul><li><strong>Filter >= 98.5% Reliability:</strong> Avoid chasing the bottom 5% spot price if preemption drains active SSE streams.</li><li><strong>Cache Model Weights on Network Volumes or Fast Mirrors:</strong> Keeping HuggingFace safetensors pre-warmed shrinks replacement pod cold-start from 6 minutes to under 35 seconds.</li><li><strong>Dual-Cloud Health Router:</strong> Point a weighted load balancer at Vast.ai primary pods with an automatic serverless fallback on OpenRouter during instance churn.</li></ul></section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>Is Vast.ai always cheaper than RunPod?</h3><p>Usually on consumer/prosumer GPUs (RTX 4090, RTX 5090) and multi-GPU rigs, though RunPod Community Cloud often matches or beats spot prices on select datacenter SKUs.</p></div><div class="faq-item"><h3>What is $/VRAM-GB/hr and why track it?</h3><p>It normalizes hourly rent by total gigabytes of GPU memory—the primary constraint when sizing KV caches and quantized model weights.</p></div><div class="faq-item"><h3>Should production inference run on spot GPUs?</h3><p>Only behind stateless autoscaling replicas with fast health checks and an API fallback tier; never place single-instance stateful workloads on interruptible spot nodes.</p></div><div class="faq-item"><h3>How often does GPU pricing change on Vast.ai?</h3><p>Continuously via supply/demand auction dynamics, which is why our pipeline refreshes both Vast.ai and RunPod snapshots daily.</p></div>
+      </section>
+
+      <section class="callout" style="margin-top: 1.8rem;">
+        <strong>Run This Scenario Live:</strong> Plug your exact request volume, cache hit rate, and GPU node choice into the <a href="../index.html#calculator-workspace">Interactive Arbitrage Terminal</a> or deploy directly via <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">OpenRouter</a>, <a href="https://www.runpod.io/console/gpu-cloud" target="_blank" rel="noopener noreferrer">RunPod</a>, or <a href="https://cloud.vast.ai/" target="_blank" rel="noopener noreferrer">Vast.ai</a>. Also explore <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify Web Extraction Actors</a> and the <a href="https://khoaanh10.github.io/chrome-utility-extensions-suite/" target="_blank" rel="noopener noreferrer">Chrome Utility Extensions Suite</a>.
+      </section>
+
+      <section class="related-guides">
+        <h2 style="margin-top:0;">Continue Reading FinOps Playbooks</h2>
+        <div class="guides-grid">
+          <a class="guide-card" href="./07-rag-embedding-reranking-cost-optimization.html"><span class="guide-cat">RAG FinOps</span><h3>RAG Embedding &amp; Reranking Cost Optimization: Shrinking Generation COGS</h3><span class="guide-foot"><span>Cut RAG context bloat by 65%</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./08-multi-model-routing-architecture.html"><span class="guide-cat">Architecture</span><h3>Multi-Model Routing Architecture: Semantic Cascades Without Quality Loss</h3><span class="guide-foot"><span>Cascade 75% traffic to sub-$0.30/1M</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./09-coding-agent-token-budget-guide.html"><span class="guide-cat">Agent FinOps</span><h3>Coding Agent Token Budget Guide: Preventing Runaway Multi-Turn Context Growth</h3><span class="guide-foot"><span>Control 20-turn tool-loop sprawl</span><span>Read &rarr;</span></span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>AI FinOps Arbitrage Terminal</strong> &mdash; Live data updated daily.</div>
+      <div><a href="../index.html">Back to Interactive Calculator</a></div>
+    </div>
+  </footer>
+</body>
+</html>

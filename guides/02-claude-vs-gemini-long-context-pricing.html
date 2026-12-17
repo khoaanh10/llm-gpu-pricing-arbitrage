@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude vs Gemini Long-Context Pricing: 128K to 1M Token Economics | AI FinOps Arbitrage</title>
+  <meta name="description" content="Compare Anthropic Claude Sonnet &amp; Haiku against Google Gemini 2.5 Pro &amp; Flash Lite across 200K–1M context workloads and tiered pricing thresholds.">
+  <link rel="canonical" href="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/02-claude-vs-gemini-long-context-pricing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude vs Gemini Long-Context Pricing: 128K to 1M Token Economics">
+  <meta property="og:description" content="Compare Anthropic Claude Sonnet &amp; Haiku against Google Gemini 2.5 Pro &amp; Flash Lite across 200K–1M context workloads and tiered pricing thresholds.">
+  <meta property="og:url" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/02-claude-vs-gemini-long-context-pricing.html">
+  <meta property="og:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude vs Gemini Long-Context Pricing: 128K to 1M Token Economics">
+  <meta name="twitter:description" content="Compare Anthropic Claude Sonnet &amp; Haiku against Google Gemini 2.5 Pro &amp; Flash Lite across 200K–1M context workloads and tiered pricing thresholds.">
+  <meta name="twitter:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude vs Gemini Long-Context Pricing: 128K to 1M Token Economics", "description": "Compare Anthropic Claude Sonnet & Haiku against Google Gemini 2.5 Pro & Flash Lite across 200K\u20131M context workloads and tiered pricing thresholds.", "dateModified": "2026-12-17T12:33:26Z", "datePublished": "2026-12-17T12:33:26Z", "image": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png", "mainEntityOfPage": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/02-claude-vs-gemini-long-context-pricing.html", "author": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}, "publisher": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which model has the lowest 1M-context cost per token?", "acceptedAnswer": {"@type": "Answer", "text": "Among 1M-context commercial models in our live feed, Google: Gemini 2.5 Flash Lite prices at $0.10/1M input and $0.40/1M output."}}, {"@type": "Question", "name": "How big is Claude Sonnet's cache read discount?", "acceptedAnswer": {"@type": "Answer", "text": "Live OpenRouter pricing shows Anthropic: Claude Sonnet 4.6 cache reads at $0.30/1M vs $3.00/1M uncached input\u2014a huge lever for agentic coding loops."}}, {"@type": "Question", "name": "Should I stuff entire repositories into 1M context instead of RAG?", "acceptedAnswer": {"@type": "Answer", "text": "Only for low-frequency offline audits. At high query rates (>50K calls/month), selective RAG plus 32K prompts typically runs 6x\u201315x cheaper than brute-force 500K prompts."}}, {"@type": "Question", "name": "Does Gemini 2.5 Pro charge extra above 200K tokens?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, OpenRouter pricing overrides show higher prompt and completion multipliers once prompts exceed 200,000 tokens."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">Δ$</span>
+        <span>AI FinOps Arbitrage Terminal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#calculator-workspace">Live Calculators</a>
+        <a href="../index.html#deploy-arbitrage">Cloud Providers</a>
+        <a href="../index.html#finops-guides">All 15 Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Terminal Home</a>
+      <span>/</span>
+      <a href="../index.html#finops-guides">FinOps Guides</a>
+      <span>/</span>
+      <span>Long Context FinOps</span>
+    </nav>
+
+    <article class="article-shell">
+      <div class="eyebrow">Long Context FinOps &bull; $7,500.00 vs $225.00 / mo</div>
+      <h1>Claude vs Gemini Long-Context Pricing: 128K to 1M Token Economics</h1>
+      <div class="article-meta">
+        <span>Data Sync: 2026-12-17T12:33:26Z</span>
+        <span>8 min read</span>
+        <span>Sources: OpenRouter, RunPod, Vast.ai</span>
+      </div>
+
+      <p>Compare Anthropic Claude Sonnet &amp; Haiku against Google Gemini 2.5 Pro &amp; Flash Lite across 200K–1M context workloads and tiered pricing thresholds.</p>
+
+      <section><h2>Long-Context Rate Cards Compared Live</h2><p>Long-context workflows—codebase indexing, 150-page diligence PDFs, and multi-turn agent transcripts—shift 90%+ of AI COGS onto <strong>input and cache-read tokens</strong>. Below is the live comparison at 500K monthly requests (2,500 input / 500 output):</p><div class="table-wrap"><table><thead><tr><th>Model</th><th class="num">Context</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th class="num">Cache Read / 1M</th><th class="num">Est. Monthly (500K reqs)</th></tr></thead><tbody><tr><td><strong>Google: Gemini 2.5 Flash Lite</strong><br><span class="model-id">google/gemini-2.5-flash-lite</span></td><td class="num">1.05M</td><td class="num">$0.10</td><td class="num">$0.40</td><td class="num">$0.0100</td><td class="num"><strong>$225.00</strong></td></tr><tr><td><strong>Google: Gemini 2.5 Pro Preview 06-05</strong><br><span class="model-id">google/gemini-2.5-pro-preview</span></td><td class="num">1.05M</td><td class="num">$1.25</td><td class="num">$10.00</td><td class="num">$0.125</td><td class="num"><strong>$4,062.50</strong></td></tr><tr><td><strong>Anthropic: Claude Haiku 4.5</strong><br><span class="model-id">anthropic/claude-haiku-4.5</span></td><td class="num">200K</td><td class="num">$1.00</td><td class="num">$5.00</td><td class="num">$0.10</td><td class="num"><strong>$2,500.00</strong></td></tr><tr><td><strong>Anthropic: Claude Sonnet 4.6</strong><br><span class="model-id">anthropic/claude-sonnet-4.6</span></td><td class="num">1M</td><td class="num">$3.00</td><td class="num">$15.00</td><td class="num">$0.30</td><td class="num"><strong>$7,500.00</strong></td></tr><tr><td><strong>Anthropic: Claude Opus 4.6</strong><br><span class="model-id">anthropic/claude-opus-4.6</span></td><td class="num">1M</td><td class="num">$5.00</td><td class="num">$25.00</td><td class="num">$0.50</td><td class="num"><strong>$12,500.00</strong></td></tr></tbody></table></div></section><section><h2>Watch Out for the 200K Prompt Cliff</h2><p>Several flagship models apply tiered surcharges once prompt length crosses 200,000 tokens (often doubling prompt rates and adding 50% to completion rates). Splitting monolithic 300K prompts into a 12K cached system preamble plus targeted 40K retrieval chunks avoids tier-jump penalties while improving retrieval precision.</p><div class="callout"><strong>FinOps Rule of Thumb:</strong> If a prompt exceeds 120K tokens and repeats across >=3 user turns, Anthropic or Gemini context caching cuts input spend by up to 90%.</div></section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>Which model has the lowest 1M-context cost per token?</h3><p>Among 1M-context commercial models in our live feed, Google: Gemini 2.5 Flash Lite prices at $0.10/1M input and $0.40/1M output.</p></div><div class="faq-item"><h3>How big is Claude Sonnet&#x27;s cache read discount?</h3><p>Live OpenRouter pricing shows Anthropic: Claude Sonnet 4.6 cache reads at $0.30/1M vs $3.00/1M uncached input—a huge lever for agentic coding loops.</p></div><div class="faq-item"><h3>Should I stuff entire repositories into 1M context instead of RAG?</h3><p>Only for low-frequency offline audits. At high query rates (&gt;50K calls/month), selective RAG plus 32K prompts typically runs 6x–15x cheaper than brute-force 500K prompts.</p></div><div class="faq-item"><h3>Does Gemini 2.5 Pro charge extra above 200K tokens?</h3><p>Yes, OpenRouter pricing overrides show higher prompt and completion multipliers once prompts exceed 200,000 tokens.</p></div>
+      </section>
+
+      <section class="callout" style="margin-top: 1.8rem;">
+        <strong>Run This Scenario Live:</strong> Plug your exact request volume, cache hit rate, and GPU node choice into the <a href="../index.html#calculator-workspace">Interactive Arbitrage Terminal</a> or deploy directly via <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">OpenRouter</a>, <a href="https://www.runpod.io/console/gpu-cloud" target="_blank" rel="noopener noreferrer">RunPod</a>, or <a href="https://cloud.vast.ai/" target="_blank" rel="noopener noreferrer">Vast.ai</a>. Also explore <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify Web Extraction Actors</a> and the <a href="https://khoaanh10.github.io/chrome-utility-extensions-suite/" target="_blank" rel="noopener noreferrer">Chrome Utility Extensions Suite</a>.
+      </section>
+
+      <section class="related-guides">
+        <h2 style="margin-top:0;">Continue Reading FinOps Playbooks</h2>
+        <div class="guides-grid">
+          <a class="guide-card" href="./03-h100-vs-rtx4090-vllm-economics.html"><span class="guide-cat">GPU Infrastructure</span><h3>NVIDIA H100 vs RTX 4090 vLLM Inference Economics</h3><span class="guide-foot"><span>$1.99/hr vs $0.34/hr</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./04-prompt-caching-roi-guide.html"><span class="guide-cat">Cost Optimization</span><h3>Prompt Caching ROI Guide: Structuring Prefixes for 50%–90% Input Savings</h3><span class="guide-foot"><span>Up to 90% input token savings</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./05-self-hosted-llama-vs-api-breakeven.html"><span class="guide-cat">Build vs Buy</span><h3>Self-Hosted Llama vs Closed API Break-Even: Utilization &amp; Concurrency Math</h3><span class="guide-foot"><span>Exact M-token crossover math</span><span>Read &rarr;</span></span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>AI FinOps Arbitrage Terminal</strong> &mdash; Live data updated daily.</div>
+      <div><a href="../index.html">Back to Interactive Calculator</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG Embedding &amp; Reranking Cost Optimization: Shrinking Generation COGS | AI FinOps Arbitrage</title>
+  <meta name="description" content="How reranking and chunk compression cut downstream LLM generation costs by 60%+ while improving grounded answer accuracy.">
+  <link rel="canonical" href="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/07-rag-embedding-reranking-cost-optimization.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RAG Embedding &amp; Reranking Cost Optimization: Shrinking Generation COGS">
+  <meta property="og:description" content="How reranking and chunk compression cut downstream LLM generation costs by 60%+ while improving grounded answer accuracy.">
+  <meta property="og:url" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/07-rag-embedding-reranking-cost-optimization.html">
+  <meta property="og:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RAG Embedding &amp; Reranking Cost Optimization: Shrinking Generation COGS">
+  <meta name="twitter:description" content="How reranking and chunk compression cut downstream LLM generation costs by 60%+ while improving grounded answer accuracy.">
+  <meta name="twitter:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RAG Embedding & Reranking Cost Optimization: Shrinking Generation COGS", "description": "How reranking and chunk compression cut downstream LLM generation costs by 60%+ while improving grounded answer accuracy.", "dateModified": "2026-12-17T12:33:26Z", "datePublished": "2026-12-17T12:33:26Z", "image": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png", "mainEntityOfPage": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/07-rag-embedding-reranking-cost-optimization.html", "author": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}, "publisher": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does reducing top_k from 20 to 5 save?", "acceptedAnswer": {"@type": "Answer", "text": "At 600 tokens per chunk, shrinking from 20 to 5 chunks removes 9,000 input tokens per query\u2014cutting uncached input spend by ~75% instantly."}}, {"@type": "Question", "name": "Does reranking add unacceptable latency?", "acceptedAnswer": {"@type": "Answer", "text": "A lightweight cross-encoder or hosted reranker adds ~40\u201390ms, which is frequently recouped because the downstream LLM processes 4x fewer prefill tokens."}}, {"@type": "Question", "name": "Should I embed with 3072 dimensions or 1024/512?", "acceptedAnswer": {"@type": "Answer", "text": "Matryoshka truncation to 512 or 1024 dimensions halves vector RAM and HNSW search cost with minimal recall loss."}}, {"@type": "Question", "name": "When should RAG chunks be cached?", "acceptedAnswer": {"@type": "Answer", "text": "Popular FAQ/policy chunks shared across users should live in a deterministic static preamble block to trigger provider prompt caching."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">Δ$</span>
+        <span>AI FinOps Arbitrage Terminal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#calculator-workspace">Live Calculators</a>
+        <a href="../index.html#deploy-arbitrage">Cloud Providers</a>
+        <a href="../index.html#finops-guides">All 15 Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Terminal Home</a>
+      <span>/</span>
+      <a href="../index.html#finops-guides">FinOps Guides</a>
+      <span>/</span>
+      <span>RAG FinOps</span>
+    </nav>
+
+    <article class="article-shell">
+      <div class="eyebrow">RAG FinOps &bull; Cut RAG context bloat by 65%</div>
+      <h1>RAG Embedding &amp; Reranking Cost Optimization: Shrinking Generation COGS</h1>
+      <div class="article-meta">
+        <span>Data Sync: 2026-12-17T12:33:26Z</span>
+        <span>7 min read</span>
+        <span>Sources: OpenRouter, RunPod, Vast.ai</span>
+      </div>
+
+      <p>How reranking and chunk compression cut downstream LLM generation costs by 60%+ while improving grounded answer accuracy.</p>
+
+      <section><h2>Why Generation Dominates RAG Bills</h2><p>Engineering teams often obsess over embedding bills even though one-time vectorization typically accounts for under 3% of total RAG spend. The silent budget killer is stuffing <code>top_k = 20</code> noisy 800-token chunks (16,000 tokens!) into every user query at generation time.</p><div class="table-wrap"><table><thead><tr><th>Model</th><th class="num">Context</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th class="num">Cache Read / 1M</th><th class="num">Est. Monthly (1000K reqs)</th></tr></thead><tbody><tr><td><strong>Google: Gemini 2.5 Flash Lite</strong><br><span class="model-id">google/gemini-2.5-flash-lite</span></td><td class="num">1.05M</td><td class="num">$0.10</td><td class="num">$0.40</td><td class="num">$0.0100</td><td class="num"><strong>$960.00</strong></td></tr><tr><td><strong>OpenAI: GPT-4.1 Nano</strong><br><span class="model-id">openai/gpt-4.1-nano</span></td><td class="num">1.05M</td><td class="num">$0.10</td><td class="num">$0.40</td><td class="num">$0.0300</td><td class="num"><strong>$960.00</strong></td></tr><tr><td><strong>DeepSeek: DeepSeek V3.1</strong><br><span class="model-id">deepseek/deepseek-chat-v3.1</span></td><td class="num">164K</td><td class="num">$0.25</td><td class="num">$0.95</td><td class="num">$0.13</td><td class="num"><strong>$2,380.00</strong></td></tr><tr><td><strong>OpenAI: GPT-4o (2024-11-20)</strong><br><span class="model-id">openai/gpt-4o-2024-11-20</span></td><td class="num">128K</td><td class="num">$2.50</td><td class="num">$10.00</td><td class="num">$1.25</td><td class="num"><strong>$24,000.00</strong></td></tr><tr><td><strong>Anthropic: Claude Sonnet 4.6</strong><br><span class="model-id">anthropic/claude-sonnet-4.6</span></td><td class="num">1M</td><td class="num">$3.00</td><td class="num">$15.00</td><td class="num">$0.30</td><td class="num"><strong>$30,000.00</strong></td></tr></tbody></table></div></section><section><h2>Three High-ROI RAG Compression Levers</h2><ol><li><strong>Two-Stage Reranking:</strong> Retrieve 30 candidates via fast hybrid BM25+dense search, rerank down to top 5 chunks—cutting generation prompt tokens by 75%.</li><li><strong>Semantic Deduplication:</strong> Merge overlapping sliding-window chunks before LLM assembly so the model never pays twice for duplicated paragraphs.</li><li><strong>Tiered Synthesis:</strong> Use ultra-cheap flash models for query rewriting and citation extraction, reserving frontier models only when multi-hop synthesis fails confidence checks.</li></ol></section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>How much does reducing top_k from 20 to 5 save?</h3><p>At 600 tokens per chunk, shrinking from 20 to 5 chunks removes 9,000 input tokens per query—cutting uncached input spend by ~75% instantly.</p></div><div class="faq-item"><h3>Does reranking add unacceptable latency?</h3><p>A lightweight cross-encoder or hosted reranker adds ~40–90ms, which is frequently recouped because the downstream LLM processes 4x fewer prefill tokens.</p></div><div class="faq-item"><h3>Should I embed with 3072 dimensions or 1024/512?</h3><p>Matryoshka truncation to 512 or 1024 dimensions halves vector RAM and HNSW search cost with minimal recall loss.</p></div><div class="faq-item"><h3>When should RAG chunks be cached?</h3><p>Popular FAQ/policy chunks shared across users should live in a deterministic static preamble block to trigger provider prompt caching.</p></div>
+      </section>
+
+      <section class="callout" style="margin-top: 1.8rem;">
+        <strong>Run This Scenario Live:</strong> Plug your exact request volume, cache hit rate, and GPU node choice into the <a href="../index.html#calculator-workspace">Interactive Arbitrage Terminal</a> or deploy directly via <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">OpenRouter</a>, <a href="https://www.runpod.io/console/gpu-cloud" target="_blank" rel="noopener noreferrer">RunPod</a>, or <a href="https://cloud.vast.ai/" target="_blank" rel="noopener noreferrer">Vast.ai</a>. Also explore <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify Web Extraction Actors</a> and the <a href="https://khoaanh10.github.io/chrome-utility-extensions-suite/" target="_blank" rel="noopener noreferrer">Chrome Utility Extensions Suite</a>.
+      </section>
+
+      <section class="related-guides">
+        <h2 style="margin-top:0;">Continue Reading FinOps Playbooks</h2>
+        <div class="guides-grid">
+          <a class="guide-card" href="./08-multi-model-routing-architecture.html"><span class="guide-cat">Architecture</span><h3>Multi-Model Routing Architecture: Semantic Cascades Without Quality Loss</h3><span class="guide-foot"><span>Cascade 75% traffic to sub-$0.30/1M</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./09-coding-agent-token-budget-guide.html"><span class="guide-cat">Agent FinOps</span><h3>Coding Agent Token Budget Guide: Preventing Runaway Multi-Turn Context Growth</h3><span class="guide-foot"><span>Control 20-turn tool-loop sprawl</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./10-batch-api-50-percent-discount-playbook.html"><span class="guide-cat">Async Workflows</span><h3>Batch API 50% Discount Playbook: Async Pipelines That Cut Bills in Half</h3><span class="guide-foot"><span>6+ live :batch SKUs tracked</span><span>Read &rarr;</span></span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>AI FinOps Arbitrage Terminal</strong> &mdash; Live data updated daily.</div>
+      <div><a href="../index.html">Back to Interactive Calculator</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>High-Volume Document Extraction Costs: Optimizing Input-Heavy Pipelines | AI FinOps Arbitrage</title>
+  <meta name="description" content="Unit economics for invoice parsing, HTML-to-JSON scraping, and bulk ETL classification using ultra-low-cost LLMs and batch workflows.">
+  <link rel="canonical" href="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/13-high-volume-extraction-llm-costs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="High-Volume Document Extraction Costs: Optimizing Input-Heavy Pipelines">
+  <meta property="og:description" content="Unit economics for invoice parsing, HTML-to-JSON scraping, and bulk ETL classification using ultra-low-cost LLMs and batch workflows.">
+  <meta property="og:url" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/13-high-volume-extraction-llm-costs.html">
+  <meta property="og:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="High-Volume Document Extraction Costs: Optimizing Input-Heavy Pipelines">
+  <meta name="twitter:description" content="Unit economics for invoice parsing, HTML-to-JSON scraping, and bulk ETL classification using ultra-low-cost LLMs and batch workflows.">
+  <meta name="twitter:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "High-Volume Document Extraction Costs: Optimizing Input-Heavy Pipelines", "description": "Unit economics for invoice parsing, HTML-to-JSON scraping, and bulk ETL classification using ultra-low-cost LLMs and batch workflows.", "dateModified": "2026-12-17T12:33:26Z", "datePublished": "2026-12-17T12:33:26Z", "image": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png", "mainEntityOfPage": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/13-high-volume-extraction-llm-costs.html", "author": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}, "publisher": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why strip HTML before sending pages to an LLM?", "acceptedAnswer": {"@type": "Answer", "text": "Raw DOM markup easily inflates a 1,200-token article into 14,000 tokens of div tags and classes\u2014paying 11x extra for zero semantic signal."}}, {"@type": "Question", "name": "What is the cheapest reliable model for JSON extraction?", "acceptedAnswer": {"@type": "Answer", "text": "Models like Google: Gemini 2.5 Flash Lite ($0.1/1M in) and OpenAI: GPT-4.1 Nano ($0.1/1M in) deliver sub-cent extraction across thousands of records."}}, {"@type": "Question", "name": "Should extraction run synchronously or in batches?", "acceptedAnswer": {"@type": "Answer", "text": "Batch whenever user interaction isn't waiting on the screen\u2014cutting API rates an extra 50%."}}, {"@type": "Question", "name": "How do I price an extraction SaaS product safely?", "acceptedAnswer": {"@type": "Answer", "text": "Calculate worst-case p95 token length per document in Tab 1, add a 3x safety margin, and avoid flat-rate unlimited tiers without soft concurrency throttles."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">Δ$</span>
+        <span>AI FinOps Arbitrage Terminal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#calculator-workspace">Live Calculators</a>
+        <a href="../index.html#deploy-arbitrage">Cloud Providers</a>
+        <a href="../index.html#finops-guides">All 15 Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Terminal Home</a>
+      <span>/</span>
+      <a href="../index.html#finops-guides">FinOps Guides</a>
+      <span>/</span>
+      <span>Data Pipelines</span>
+    </nav>
+
+    <article class="article-shell">
+      <div class="eyebrow">Data Pipelines &bull; Process 10M docs under budget</div>
+      <h1>High-Volume Document Extraction Costs: Optimizing Input-Heavy Pipelines</h1>
+      <div class="article-meta">
+        <span>Data Sync: 2026-12-17T12:33:26Z</span>
+        <span>6 min read</span>
+        <span>Sources: OpenRouter, RunPod, Vast.ai</span>
+      </div>
+
+      <p>Unit economics for invoice parsing, HTML-to-JSON scraping, and bulk ETL classification using ultra-low-cost LLMs and batch workflows.</p>
+
+      <section><h2>Input-Skewed Ratios Change Model Rankings</h2><p>Structured data extraction commonly sends <strong>4,000 input tokens</strong> (HTML/PDF text) and receives only <strong>150 output tokens</strong> of JSON—a <strong>26:1 input-to-output ratio</strong>. Models with low input rates dominate total spend even if output tokens appear slightly pricier.</p><div class="table-wrap"><table><thead><tr><th>Model</th><th class="num">Context</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th class="num">Cache Read / 1M</th><th class="num">Est. Monthly (2000K reqs)</th></tr></thead><tbody><tr><td><strong>Mistral: Mistral Nemo</strong><br><span class="model-id">mistralai/mistral-nemo</span></td><td class="num">131K</td><td class="num">$0.0290</td><td class="num">$0.0300</td><td class="num">N/A</td><td class="num"><strong>$241.00</strong></td></tr><tr><td><strong>Google: Gemini 2.5 Flash Lite</strong><br><span class="model-id">google/gemini-2.5-flash-lite</span></td><td class="num">1.05M</td><td class="num">$0.10</td><td class="num">$0.40</td><td class="num">$0.0100</td><td class="num"><strong>$920.00</strong></td></tr><tr><td><strong>OpenAI: GPT-4.1 Nano</strong><br><span class="model-id">openai/gpt-4.1-nano</span></td><td class="num">1.05M</td><td class="num">$0.10</td><td class="num">$0.40</td><td class="num">$0.0300</td><td class="num"><strong>$920.00</strong></td></tr><tr><td><strong>Qwen: Qwen3.7 Flash</strong><br><span class="model-id">qwen/qwen3.7-flash</span></td><td class="num">1M</td><td class="num">$0.0300</td><td class="num">$0.13</td><td class="num">$0.0060</td><td class="num"><strong>$279.00</strong></td></tr><tr><td><strong>DeepSeek: DeepSeek V3.1</strong><br><span class="model-id">deepseek/deepseek-chat-v3.1</span></td><td class="num">164K</td><td class="num">$0.25</td><td class="num">$0.95</td><td class="num">$0.13</td><td class="num"><strong>$2,285.00</strong></td></tr><tr><td><strong>OpenAI: GPT-4o-mini</strong><br><span class="model-id">openai/gpt-4o-mini</span></td><td class="num">128K</td><td class="num">$0.15</td><td class="num">$0.60</td><td class="num">$0.075</td><td class="num"><strong>$1,380.00</strong></td></tr></tbody></table></div></section><section><h2>HTML Stripping &amp; Deterministic Pre-Filtering</h2><ul><li>Strip navigation chrome, inline SVGs, and CSS classes via Readability/Markdown pre-parsers before calling any LLM—cutting input tokens 55%–80% for free.</li><li>Use regex/schema rules for known domains and reserve LLM extraction for unseen layouts.</li><li>Pair automated web scraping pipelines (like Apify Actors) with JSON-schema batch extraction to maximize per-record gross margin.</li></ul></section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>Why strip HTML before sending pages to an LLM?</h3><p>Raw DOM markup easily inflates a 1,200-token article into 14,000 tokens of div tags and classes—paying 11x extra for zero semantic signal.</p></div><div class="faq-item"><h3>What is the cheapest reliable model for JSON extraction?</h3><p>Models like Google: Gemini 2.5 Flash Lite ($0.1/1M in) and OpenAI: GPT-4.1 Nano ($0.1/1M in) deliver sub-cent extraction across thousands of records.</p></div><div class="faq-item"><h3>Should extraction run synchronously or in batches?</h3><p>Batch whenever user interaction isn&#x27;t waiting on the screen—cutting API rates an extra 50%.</p></div><div class="faq-item"><h3>How do I price an extraction SaaS product safely?</h3><p>Calculate worst-case p95 token length per document in Tab 1, add a 3x safety margin, and avoid flat-rate unlimited tiers without soft concurrency throttles.</p></div>
+      </section>
+
+      <section class="callout" style="margin-top: 1.8rem;">
+        <strong>Run This Scenario Live:</strong> Plug your exact request volume, cache hit rate, and GPU node choice into the <a href="../index.html#calculator-workspace">Interactive Arbitrage Terminal</a> or deploy directly via <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">OpenRouter</a>, <a href="https://www.runpod.io/console/gpu-cloud" target="_blank" rel="noopener noreferrer">RunPod</a>, or <a href="https://cloud.vast.ai/" target="_blank" rel="noopener noreferrer">Vast.ai</a>. Also explore <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify Web Extraction Actors</a> and the <a href="https://khoaanh10.github.io/chrome-utility-extensions-suite/" target="_blank" rel="noopener noreferrer">Chrome Utility Extensions Suite</a>.
+      </section>
+
+      <section class="related-guides">
+        <h2 style="margin-top:0;">Continue Reading FinOps Playbooks</h2>
+        <div class="guides-grid">
+          <a class="guide-card" href="./14-fine-tuning-vs-long-prompt-economics.html"><span class="guide-cat">Optimization Strategy</span><h3>Fine-Tuning vs Long-Prompt Economics: When Weight Adaptation Beats Few-Shot</h3><span class="guide-foot"><span>Payback in &lt;30 days at scale</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./15-startup-ai-cogs-audit-checklist.html"><span class="guide-cat">Executive FinOps</span><h3>Startup AI COGS Audit Checklist: Protecting 70%+ SaaS Gross Margins</h3><span class="guide-foot"><span>Protect 70%+ SaaS gross margins</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./01-deepseek-vs-openai-cost-arbitrage.html"><span class="guide-cat">Token Arbitrage</span><h3>DeepSeek vs OpenAI Cost Arbitrage: Live Token Margin Analysis</h3><span class="guide-foot"><span>90.2% lower monthly COGS</span><span>Read &rarr;</span></span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>AI FinOps Arbitrage Terminal</strong> &mdash; Live data updated daily.</div>
+      <div><a href="../index.html">Back to Interactive Calculator</a></div>
+    </div>
+  </footer>
+</body>
+</html>

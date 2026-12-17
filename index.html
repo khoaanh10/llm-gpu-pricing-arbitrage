@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM &amp; Cloud GPU Pricing Arbitrage Terminal | Live OpenRouter, RunPod &amp; Vast.ai FinOps</title>
+  <meta name="description" content="Real-time AI FinOps terminal comparing 400+ OpenRouter LLM token prices, RunPod &amp; Vast.ai cloud GPU spot rates, prompt caching ROI, and self-hosted vLLM break-even economics.">
+  <link rel="canonical" href="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LLM &amp; Cloud GPU Pricing Arbitrage Terminal">
+  <meta property="og:description" content="Live daily pricing across OpenRouter LLMs, RunPod GPUs, and Vast.ai spot rigs. Compute exact monthly token savings and vLLM self-host break-even points.">
+  <meta property="og:url" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/">
+  <meta property="og:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LLM &amp; Cloud GPU Pricing Arbitrage Terminal">
+  <meta name="twitter:description" content="Compare live LLM API rates vs RunPod &amp; Vast.ai GPU rentals with deterministic FinOps calculators.">
+  <meta name="twitter:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LLM & Cloud GPU Pricing Arbitrage Terminal",
+    "url": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "description": "Live AI FinOps arbitrage terminal tracking OpenRouter LLM token pricing, RunPod and Vast.ai GPU spot pricing, and vLLM self-hosting break-even simulations.",
+    "image": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png"
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">Δ$</span>
+        <span>AI FinOps Arbitrage Terminal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#calculator-workspace">Calculators</a>
+        <a href="#deploy-arbitrage">Cloud Providers</a>
+        <a href="#finops-guides">15 FinOps Playbooks</a>
+        <span class="live-pill" id="syncBadge">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="syncText">Loading live feeds...</span>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Hero overview">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Real-Time AI Infrastructure Intelligence</div>
+          <h1>Stop Overpaying for Tokens &amp; Cloud GPUs.</h1>
+          <p class="hero-sub">
+            Compare live API pricing across 400+ models on OpenRouter against real-time RunPod and Vast.ai GPU rentals. Model prompt-cache ROI, sort by cost per VRAM-GB/hr, and compute the exact monthly token throughput where dedicated vLLM beats closed APIs.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-jump-tab="llm-tab">Launch Token Arbitrage</button>
+            <button type="button" class="btn btn-cyan" data-jump-tab="gpu-tab">Compare Spot GPUs</button>
+            <a class="btn" href="#finops-guides">Read 15 FinOps Guides</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img
+            src="./assets/hero.png"
+            alt="Isometric AI FinOps dashboard balancing LLM token costs against cloud GPU compute hardware"
+            width="1280"
+            height="720"
+            loading="eager"
+          >
+        </div>
+      </div>
+
+      <div class="ticker-strip" aria-label="Live market summary">
+        <div class="ticker-card">
+          <div class="ticker-label">Live LLM Models</div>
+          <div class="ticker-value" id="tickLlmCount">--</div>
+          <div class="ticker-sub" id="tickProviders">-- providers indexed</div>
+        </div>
+        <div class="ticker-card">
+          <div class="ticker-label">Cheapest Paid LLM</div>
+          <div class="ticker-value" id="tickCheapestLlm">--</div>
+          <div class="ticker-sub" id="tickCheapestLlmName">Loading...</div>
+        </div>
+        <div class="ticker-card">
+          <div class="ticker-label">Live GPU Offers</div>
+          <div class="ticker-value" id="tickGpuCount">--</div>
+          <div class="ticker-sub" id="tickGpuSplit">RunPod + Vast.ai</div>
+        </div>
+        <div class="ticker-card">
+          <div class="ticker-label">Best $/VRAM-GB/hr</div>
+          <div class="ticker-value" id="tickBestVram">--</div>
+          <div class="ticker-sub" id="tickBestVramName">Loading...</div>
+        </div>
+        <div class="ticker-card">
+          <div class="ticker-label">Median H100 / 4090</div>
+          <div class="ticker-value" id="tickMedians">--</div>
+          <div class="ticker-sub">Hourly per GPU</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator-workspace" class="workspace" aria-label="Arbitrage calculators">
+      <div class="tab-bar" role="tablist" aria-label="Calculator tabs">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="llm-tab" data-tab="llm-tab">
+          1. LLM Token Arbitrage
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="gpu-tab" data-tab="gpu-tab">
+          2. Cloud GPU Spot &amp; Dedicated
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="breakeven-tab" data-tab="breakeven-tab">
+          3. Self-Host vs API Break-Even
+        </button>
+      </div>
+
+      <!-- TAB 1: LLM TOKEN ARBITRAGE -->
+      <div id="llm-tab" class="tab-panel active" role="tabpanel">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>LLM Token Arbitrage Calculator</h2>
+              <p>Simulate exact monthly spend using live OpenRouter rates and provider-reported prompt cache discounts.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="exportLlmCsvBtn">Export CSV</button>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field">
+              <label for="llmRequests">Monthly Requests</label>
+              <input type="number" id="llmRequests" min="0" step="10000" value="1000000">
+            </div>
+            <div class="field">
+              <label for="llmInputTokens">Avg Input Tokens / Req</label>
+              <input type="number" id="llmInputTokens" min="0" step="100" value="2000">
+            </div>
+            <div class="field">
+              <label for="llmOutputTokens">Avg Output Tokens / Req</label>
+              <input type="number" id="llmOutputTokens" min="0" step="50" value="500">
+            </div>
+            <div class="field">
+              <label for="llmCacheRatio">
+                <span>Prompt Cache Hit %</span>
+                <span class="mono" id="llmCacheRatioLabel">30%</span>
+              </label>
+              <input type="range" id="llmCacheRatio" min="0" max="95" step="5" value="30">
+            </div>
+            <div class="field">
+              <label for="llmMinContext">Min Context Window</label>
+              <select id="llmMinContext">
+                <option value="0">Any Context</option>
+                <option value="32000">32K+ tokens</option>
+                <option value="128000" selected>128K+ tokens</option>
+                <option value="200000">200K+ tokens</option>
+                <option value="1000000">1M+ tokens</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="llmProvider">Provider</label>
+              <select id="llmProvider">
+                <option value="all">All Providers</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="llmBaseline">Compare Savings vs</label>
+              <select id="llmBaseline">
+                <option value="gpt4o">OpenAI GPT-4o (Live)</option>
+                <option value="claudeSonnet">Anthropic Claude Sonnet (Live)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="llmSort">Sort Order</label>
+              <select id="llmSort">
+                <option value="monthlyCost">Monthly Cost (Lowest First)</option>
+                <option value="savings">Annual Savings (Highest First)</option>
+                <option value="inputPrice">Input $/1M (Lowest First)</option>
+                <option value="outputPrice">Output $/1M (Lowest First)</option>
+                <option value="contextLength">Context Window (Largest)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="field" style="min-width: 250px; flex: 1 1 250px; max-width: 420px;">
+              <input type="text" id="llmSearch" placeholder="Search model ID, name, or provider (e.g. deepseek, gemini, llama)..." aria-label="Search LLM models">
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+              <label class="checkbox-label">
+                <input type="checkbox" id="llmIncludeFree" checked>
+                Include `:free` tiers
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="llmIncludeBatch">
+                Include `:batch` variants
+              </label>
+              <span class="mono" id="llmMatchedCount" style="font-size: 0.82rem; color: var(--text-secondary);">-- matched</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-title" id="kpiBaselineTitle">Baseline Monthly Spend</div>
+            <div class="kpi-value" id="kpiBaselineCost">--</div>
+            <div class="kpi-meta" id="kpiBaselineMeta">Loading benchmark...</div>
+          </div>
+          <div class="kpi-card highlight">
+            <div class="kpi-title">Lowest Paid Alternative</div>
+            <div class="kpi-value" id="kpiBestPaidCost">--</div>
+            <div class="kpi-meta" id="kpiBestPaidMeta">Loading best match...</div>
+          </div>
+          <div class="kpi-card highlight">
+            <div class="kpi-title">Annual Arbitrage Savings</div>
+            <div class="kpi-value" id="kpiAnnualSavings">--</div>
+            <div class="kpi-meta" id="kpiSavingsPct">-- vs selected baseline</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">Monthly Token Volume</div>
+            <div class="kpi-value" id="kpiVolumeTokens">--</div>
+            <div class="kpi-meta" id="kpiVolumeSplit">Input + Output tokens</div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="padding: 0.75rem;">
+          <div class="table-wrap" style="max-height: 540px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Provider</th>
+                  <th class="num">Context</th>
+                  <th class="num">Input $/1M</th>
+                  <th class="num">Output $/1M</th>
+                  <th class="num">Cache Read $/1M</th>
+                  <th class="num">Monthly Spend</th>
+                  <th class="num">Annual Savings vs Baseline</th>
+                </tr>
+              </thead>
+              <tbody id="llmTableBody">
+                <tr><td colspan="8" style="text-align:center; padding: 2rem; color: var(--text-secondary);">Loading live OpenRouter pricing...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CLOUD GPU ARBITRAGE -->
+      <div id="gpu-tab" class="tab-panel" role="tabpanel">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Cloud GPU Spot &amp; Dedicated Arbitrage</h2>
+              <p>Live hardware inventory across RunPod Community/Secure Cloud and Vast.ai decentralized spot nodes.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="exportGpuCsvBtn">Export GPU CSV</button>
+          </div>
+
+          <div style="margin-bottom: 0.9rem;">
+            <div class="chip-group" id="gpuFamilyChips" role="group" aria-label="Filter by GPU model">
+              <button type="button" class="chip active" data-gpu="all">All GPUs</button>
+              <button type="button" class="chip" data-gpu="H100">H100</button>
+              <button type="button" class="chip" data-gpu="A100">A100</button>
+              <button type="button" class="chip" data-gpu="RTX 4090">RTX 4090</button>
+              <button type="button" class="chip" data-gpu="RTX 5090">RTX 5090</button>
+              <button type="button" class="chip" data-gpu="L40S">L40S</button>
+              <button type="button" class="chip" data-gpu="MI300X">MI300X</button>
+              <button type="button" class="chip" data-gpu="H200">H200</button>
+            </div>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field">
+              <label for="gpuSource">Marketplace Source</label>
+              <select id="gpuSource">
+                <option value="all">RunPod + Vast.ai (All)</option>
+                <option value="runpod">RunPod Only</option>
+                <option value="vastai">Vast.ai Spot Only</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gpuMinVram">Min Total VRAM</label>
+              <select id="gpuMinVram">
+                <option value="0">Any VRAM</option>
+                <option value="24">24 GB+</option>
+                <option value="48">48 GB+</option>
+                <option value="80">80 GB+ (70B Q4 / 32B FP16)</option>
+                <option value="140">140 GB+ (70B FP16)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gpuSort">Sort Offers By</label>
+              <select id="gpuSort">
+                <option value="dollarPerVramGbHr">$/VRAM-GB/hr (Best Efficiency)</option>
+                <option value="hourlyUsd">Hourly Cost ($/hr)</option>
+                <option value="totalVramGb">Total VRAM (Highest)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gpuSearch">Search Region / SKU</label>
+              <input type="text" id="gpuSearch" placeholder="e.g. PCIe, SXM, US, Singapore...">
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card highlight">
+            <div class="kpi-title">Best $/VRAM-GB/hr</div>
+            <div class="kpi-value" id="kpiGpuBestEff">--</div>
+            <div class="kpi-meta" id="kpiGpuBestEffMeta">Loading offers...</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">Lowest RunPod Hourly</div>
+            <div class="kpi-value" id="kpiGpuRunpodMin">--</div>
+            <div class="kpi-meta" id="kpiGpuRunpodMeta">RunPod SKU</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">Lowest Vast.ai Spot</div>
+            <div class="kpi-value" id="kpiGpuVastMin">--</div>
+            <div class="kpi-meta" id="kpiGpuVastMeta">Vast.ai rig</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">Filtered GPU Offers</div>
+            <div class="kpi-value" id="kpiGpuCount">--</div>
+            <div class="kpi-meta">Live active listings</div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="padding: 0.75rem;">
+          <div class="table-wrap" style="max-height: 540px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>GPU Instance</th>
+                  <th class="num">Count</th>
+                  <th class="num">Total VRAM</th>
+                  <th class="num">Headline $/hr</th>
+                  <th>Tier / Comm vs Sec</th>
+                  <th class="num">$/VRAM-GB/hr</th>
+                  <th class="num">24/7 Monthly</th>
+                  <th>Region &amp; Telemetry</th>
+                </tr>
+              </thead>
+              <tbody id="gpuTableBody">
+                <tr><td colspan="9" style="text-align:center; padding: 2rem; color: var(--text-secondary);">Loading RunPod and Vast.ai offers...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SELF-HOST VS API BREAK-EVEN SIMULATOR -->
+      <div id="breakeven-tab" class="tab-panel" role="tabpanel">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Self-Host vLLM vs Closed API Break-Even Simulator</h2>
+              <p>Model GPU utilization, ops overhead, and multi-node scaling thresholds using live market pricing.</p>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <div>
+              <div class="controls-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+                <div class="field" style="grid-column: 1 / -1;">
+                  <label for="simGpuPreset">GPU Node Preset (Live Rates)</label>
+                  <select id="simGpuPreset">
+                    <option value="custom">Custom GPU Hourly Rate</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="simGpuHourly">GPU Rate ($/hr per GPU)</label>
+                  <input type="number" id="simGpuHourly" min="0.05" step="0.05" value="1.99">
+                </div>
+                <div class="field">
+                  <label for="simGpuCount">GPUs per Node</label>
+                  <input type="number" id="simGpuCount" min="1" max="16" step="1" value="1">
+                </div>
+                <div class="field">
+                  <label for="simHoursMonth">Hours / Month</label>
+                  <input type="number" id="simHoursMonth" min="1" max="744" step="10" value="730">
+                </div>
+                <div class="field">
+                  <label for="simOpsOverhead">Ops &amp; Egress ($/mo)</label>
+                  <input type="number" id="simOpsOverhead" min="0" step="25" value="150">
+                </div>
+                <div class="field">
+                  <label for="simThroughput">Sustained vLLM tok/s</label>
+                  <input type="number" id="simThroughput" min="50" step="100" value="1800">
+                </div>
+                <div class="field">
+                  <label for="simUtilization">
+                    <span>Avg Traffic Utilization</span>
+                    <span class="mono" id="simUtilLabel">35%</span>
+                  </label>
+                  <input type="range" id="simUtilization" min="5" max="90" step="5" value="35">
+                </div>
+                <div class="field" style="grid-column: 1 / -1;">
+                  <label for="simApiPreset">Reference API Model (Live Rates)</label>
+                  <select id="simApiPreset">
+                    <option value="custom">Custom API Token Pricing</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="simApiInput">API Input ($/1M)</label>
+                  <input type="number" id="simApiInput" min="0" step="0.05" value="2.50">
+                </div>
+                <div class="field">
+                  <label for="simApiOutput">API Output ($/1M)</label>
+                  <input type="number" id="simApiOutput" min="0" step="0.05" value="10.00">
+                </div>
+                <div class="field">
+                  <label for="simIoRatio">Input : Output Ratio</label>
+                  <input type="number" id="simIoRatio" min="0.5" step="0.5" value="3">
+                </div>
+                <div class="field">
+                  <label for="simWorkloadM">Monthly Workload (M Tokens)</label>
+                  <input type="number" id="simWorkloadM" min="1" step="25" value="600">
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="kpi-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+                <div class="kpi-card highlight">
+                  <div class="kpi-title">Break-Even Volume</div>
+                  <div class="kpi-value" id="simBreakEvenVol">--</div>
+                  <div class="kpi-meta" id="simBreakEvenMeta">Tokens/mo to beat API</div>
+                </div>
+                <div class="kpi-card" id="simVerdictCard">
+                  <div class="kpi-title">Net Monthly Delta</div>
+                  <div class="kpi-value" id="simNetDelta">--</div>
+                  <div class="kpi-meta" id="simVerdictMeta">Evaluating workload...</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-title">API Monthly Spend</div>
+                  <div class="kpi-value" id="simApiMonthly">--</div>
+                  <div class="kpi-meta" id="simApiBlended">Blended rate/1M</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-title">Self-Host Monthly Cost</div>
+                  <div class="kpi-value" id="simSelfMonthly">--</div>
+                  <div class="kpi-meta" id="simNodesMeta">1 node capacity</div>
+                </div>
+              </div>
+
+              <div class="chart-box">
+                <h3>Monthly Cost Crossover Curve (API vs Dedicated vLLM)</h3>
+                <p>Green step line reflects GPU nodes required as throughput saturates; cyan line is linear API spend.</p>
+                <svg id="simChartSvg" class="chart-svg" viewBox="0 0 640 270" role="img" aria-label="Self-host vs API monthly cost crossover chart"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AFFILIATE & REVENUE MONETIZATION STRIP -->
+    <section id="deploy-arbitrage" class="cta-section" aria-label="Deployment and tooling ecosystem">
+      <div class="section-head">
+        <div>
+          <h2>Execute Your Arbitrage Strategy</h2>
+          <p>Spin up multi-model API routing, rent bare-metal spot GPUs, or automate cloud intelligence workflows.</p>
+        </div>
+      </div>
+      <div class="cta-grid">
+        <article class="cta-card">
+          <div>
+            <h3>OpenRouter Multi-Model API</h3>
+            <p>Route across 400+ live models with automatic fallbacks, unified billing, and prompt caching pass-through.</p>
+          </div>
+          <a class="btn btn-primary" href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">Browse OpenRouter Models</a>
+        </article>
+        <article class="cta-card">
+          <div>
+            <h3>RunPod Cloud GPUs</h3>
+            <p>Deploy vLLM on Community or Secure Cloud H100, A100, L40S, and MI300X pods with rapid container cold-starts.</p>
+          </div>
+          <a class="btn btn-cyan" href="https://www.runpod.io/console/gpu-cloud" target="_blank" rel="noopener noreferrer">Launch RunPod Instance</a>
+        </article>
+        <article class="cta-card">
+          <div>
+            <h3>Vast.ai Spot Marketplace</h3>
+            <p>Access decentralized RTX 4090, RTX 5090, and multi-GPU inference rigs at rock-bottom $/VRAM-GB/hr rates.</p>
+          </div>
+          <a class="btn btn-cyan" href="https://cloud.vast.ai/" target="_blank" rel="noopener noreferrer">Rent Vast.ai Spot GPUs</a>
+        </article>
+        <article class="cta-card">
+          <div>
+            <h3>Apify Data Extraction Actors</h3>
+            <p>Feed clean structured web data into RAG pipelines and automated price-monitoring workflows at scale.</p>
+          </div>
+          <a class="btn" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Explore Apify Actors</a>
+        </article>
+        <article class="cta-card">
+          <div>
+            <h3>Chrome Utility Extensions Suite</h3>
+            <p>Productivity and technical browser utilities built for rapid FinOps research and engineering teams.</p>
+          </div>
+          <a class="btn" href="https://khoaanh10.github.io/chrome-utility-extensions-suite/" target="_blank" rel="noopener noreferrer">View Extensions Suite</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 15 PROGRAMMATIC SEO PLAYBOOKS -->
+    <section id="finops-guides" class="cta-section" aria-label="FinOps analysis guides">
+      <div class="section-head">
+        <div>
+          <h2>15 Deep AI FinOps &amp; Pricing Arbitrage Playbooks</h2>
+          <p>Data-backed technical briefs generated directly from live OpenRouter, RunPod, and Vast.ai market feeds.</p>
+        </div>
+      </div>
+      <!-- GUIDES_GRID_START -->
+      <div class="guides-grid" id="guidesGrid">
+        <a class="guide-card" href="./guides/01-deepseek-vs-openai-cost-arbitrage.html"><div><div class="guide-cat">Token Arbitrage</div><h3>DeepSeek vs OpenAI Cost Arbitrage: Live Token Margin Analysis</h3><p>Live FinOps comparison of DeepSeek: DeepSeek V3.1 ($0.25/$0.95 per 1M) vs OpenAI: GPT-4o (2024-11-20) ($2.5/$10.0 per 1M).</p></div><div class="guide-foot"><span>90.2% lower monthly COGS</span><span>7 min read &rarr;</span></div></a><a class="guide-card" href="./guides/02-claude-vs-gemini-long-context-pricing.html"><div><div class="guide-cat">Long Context FinOps</div><h3>Claude vs Gemini Long-Context Pricing: 128K to 1M Token Economics</h3><p>Compare Anthropic Claude Sonnet &amp; Haiku against Google Gemini 2.5 Pro &amp; Flash Lite across 200K–1M context workloads and tiered pricing thresholds.</p></div><div class="guide-foot"><span>$7,500.00 vs $225.00 / mo</span><span>8 min read &rarr;</span></div></a><a class="guide-card" href="./guides/03-h100-vs-rtx4090-vllm-economics.html"><div><div class="guide-cat">GPU Infrastructure</div><h3>NVIDIA H100 vs RTX 4090 vLLM Inference Economics</h3><p>Compare HBM3 memory bandwidth, continuous batching throughput, and $/VRAM-GB/hr between H100, RTX 4090, L40S, and MI300X on live RunPod &amp; Vast.ai data.</p></div><div class="guide-foot"><span>$1.99/hr vs $0.34/hr</span><span>8 min read &rarr;</span></div></a><a class="guide-card" href="./guides/04-prompt-caching-roi-guide.html"><div><div class="guide-cat">Cost Optimization</div><h3>Prompt Caching ROI Guide: Structuring Prefixes for 50%–90% Input Savings</h3><p>Exact math for prompt cache hit rates, TTL break-even thresholds, and prefix layout patterns across Anthropic, OpenAI, Google Gemini, and DeepSeek.</p></div><div class="guide-foot"><span>Up to 90% input token savings</span><span>6 min read &rarr;</span></div></a><a class="guide-card" href="./guides/05-self-hosted-llama-vs-api-breakeven.html"><div><div class="guide-cat">Build vs Buy</div><h3>Self-Hosted Llama vs Closed API Break-Even: Utilization &amp; Concurrency Math</h3><p>Learn why naive 100% GPU utilization assumptions fail and how to calculate the true monthly token crossover for self-hosted vLLM on RunPod or Vast.ai.</p></div><div class="guide-foot"><span>Exact M-token crossover math</span><span>9 min read &rarr;</span></div></a><a class="guide-card" href="./guides/06-runpod-vs-vastai-spot-gpu-guide.html"><div><div class="guide-cat">Cloud GPU Arbitrage</div><h3>RunPod vs Vast.ai Spot GPU Arbitrage: Reliability, Ingress &amp; Multi-GPU Pricing</h3><p>Live inventory breakdown comparing RunPod Community/Secure Cloud against Vast.ai decentralized spot rigs across reliability, DLPerf, and $/VRAM-GB/hr.</p></div><div class="guide-foot"><span>47 RunPod vs 64 Vast rigs</span><span>7 min read &rarr;</span></div></a><a class="guide-card" href="./guides/07-rag-embedding-reranking-cost-optimization.html"><div><div class="guide-cat">RAG FinOps</div><h3>RAG Embedding &amp; Reranking Cost Optimization: Shrinking Generation COGS</h3><p>How reranking and chunk compression cut downstream LLM generation costs by 60%+ while improving grounded answer accuracy.</p></div><div class="guide-foot"><span>Cut RAG context bloat by 65%</span><span>7 min read &rarr;</span></div></a><a class="guide-card" href="./guides/08-multi-model-routing-architecture.html"><div><div class="guide-cat">Architecture</div><h3>Multi-Model Routing Architecture: Semantic Cascades Without Quality Loss</h3><p>Design deterministic task routers and semantic difficulty classifiers that shift 70%–85% of LLM traffic from $10+/1M flagships to sub-$0.50/1M models.</p></div><div class="guide-foot"><span>Cascade 75% traffic to sub-$0.30/1M</span><span>8 min read &rarr;</span></div></a><a class="guide-card" href="./guides/09-coding-agent-token-budget-guide.html"><div><div class="guide-cat">Agent FinOps</div><h3>Coding Agent Token Budget Guide: Preventing Runaway Multi-Turn Context Growth</h3><p>Why autonomous coding agents experience quadratic O(N^2) token inflation across tool calls and how caching, diff truncation, and subagent delegation stop bill spikes.</p></div><div class="guide-foot"><span>Control 20-turn tool-loop sprawl</span><span>7 min read &rarr;</span></div></a><a class="guide-card" href="./guides/10-batch-api-50-percent-discount-playbook.html"><div><div class="guide-cat">Async Workflows</div><h3>Batch API 50% Discount Playbook: Async Pipelines That Cut Bills in Half</h3><p>Identify offline AI workloads eligible for 50% Batch API discounts across OpenAI, Anthropic, and Mistral using live batch pricing tiers.</p></div><div class="guide-foot"><span>6+ live :batch SKUs tracked</span><span>6 min read &rarr;</span></div></a><a class="guide-card" href="./guides/11-openrouter-vs-direct-provider-billing.html"><div><div class="guide-cat">Billing &amp; Procurement</div><h3>OpenRouter vs Direct Provider Billing: Routing Overhead vs Velocity</h3><p>Evaluate unified multi-provider gateways against direct OpenAI, Anthropic, and Google Vertex/Gemini enterprise agreements.</p></div><div class="guide-foot"><span>Single ledger vs 6 API contracts</span><span>6 min read &rarr;</span></div></a><a class="guide-card" href="./guides/12-qwen-vs-mistral-enterprise-cost.html"><div><div class="guide-cat">Open-Weight Models</div><h3>Qwen vs Mistral Enterprise Cost Analysis: API vs Self-Hosted Quantization</h3><p>Head-to-head pricing comparison of Qwen3 / Qwen 2.5 72B vs Mistral Large, Small 24B, and Nemo across hosted APIs and dedicated GPU pods.</p></div><div class="guide-foot"><span>From $0.0290/1M input</span><span>7 min read &rarr;</span></div></a><a class="guide-card" href="./guides/13-high-volume-extraction-llm-costs.html"><div><div class="guide-cat">Data Pipelines</div><h3>High-Volume Document Extraction Costs: Optimizing Input-Heavy Pipelines</h3><p>Unit economics for invoice parsing, HTML-to-JSON scraping, and bulk ETL classification using ultra-low-cost LLMs and batch workflows.</p></div><div class="guide-foot"><span>Process 10M docs under budget</span><span>6 min read &rarr;</span></div></a><a class="guide-card" href="./guides/14-fine-tuning-vs-long-prompt-economics.html"><div><div class="guide-cat">Optimization Strategy</div><h3>Fine-Tuning vs Long-Prompt Economics: When Weight Adaptation Beats Few-Shot</h3><p>Compute the exact request volume where LoRA fine-tuning eliminates 3,000-token few-shot system prompts and recoups training cost.</p></div><div class="guide-foot"><span>Payback in &lt;30 days at scale</span><span>7 min read &rarr;</span></div></a><a class="guide-card" href="./guides/15-startup-ai-cogs-audit-checklist.html"><div><div class="guide-cat">Executive FinOps</div><h3>Startup AI COGS Audit Checklist: Protecting 70%+ SaaS Gross Margins</h3><p>A 12-point engineering and financial audit for CTOs and FinOps leads to cut AI API bills, eliminate zombie GPUs, and enforce unit-margin telemetry.</p></div><div class="guide-foot"><span>Protect 70%+ SaaS gross margins</span><span>8 min read &rarr;</span></div></a>
+      </div>
+      <!-- GUIDES_GRID_END -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>AI FinOps Arbitrage Terminal</strong> — Updated automatically at 02:15 UTC daily from OpenRouter, RunPod, and Vast.ai live endpoints.
+      </div>
+      <div style="display:flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="./data/llm_pricing.json">llm_pricing.json</a>
+        <a href="./data/gpu_pricing.json">gpu_pricing.json</a>
+        <a href="./sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

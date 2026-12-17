@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Agent Token Budget Guide: Preventing Runaway Multi-Turn Context Growth | AI FinOps Arbitrage</title>
+  <meta name="description" content="Why autonomous coding agents experience quadratic O(N^2) token inflation across tool calls and how caching, diff truncation, and subagent delegation stop bill spikes.">
+  <link rel="canonical" href="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/09-coding-agent-token-budget-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Coding Agent Token Budget Guide: Preventing Runaway Multi-Turn Context Growth">
+  <meta property="og:description" content="Why autonomous coding agents experience quadratic O(N^2) token inflation across tool calls and how caching, diff truncation, and subagent delegation stop bill spikes.">
+  <meta property="og:url" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/09-coding-agent-token-budget-guide.html">
+  <meta property="og:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Coding Agent Token Budget Guide: Preventing Runaway Multi-Turn Context Growth">
+  <meta name="twitter:description" content="Why autonomous coding agents experience quadratic O(N^2) token inflation across tool calls and how caching, diff truncation, and subagent delegation stop bill spikes.">
+  <meta name="twitter:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Coding Agent Token Budget Guide: Preventing Runaway Multi-Turn Context Growth", "description": "Why autonomous coding agents experience quadratic O(N^2) token inflation across tool calls and how caching, diff truncation, and subagent delegation stop bill spikes.", "dateModified": "2026-12-17T12:33:26Z", "datePublished": "2026-12-17T12:33:26Z", "image": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png", "mainEntityOfPage": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/09-coding-agent-token-budget-guide.html", "author": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}, "publisher": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why did one coding agent run cost $4 even on a $3/1M model?", "acceptedAnswer": {"@type": "Answer", "text": "Thirty turns averaging 45,000 accumulated context tokens consumes 1.35M input tokens in a single task\u2014highlighting why prompt caching and line-range slicing are critical."}}, {"@type": "Question", "name": "Which models maximize coding agent ROI?", "acceptedAnswer": {"@type": "Answer", "text": "Combining a frontier planner like Claude Sonnet (with 90% cache-read discount) and fast low-cost exploration/subagents like DeepSeek V3.1 or Gemini Flash Lite gives the best cost-to-success ratio."}}, {"@type": "Question", "name": "Does truncating old tool outputs break prompt caching?", "acceptedAnswer": {"@type": "Answer", "text": "Mutating earlier messages invalidates the prefix cache from the mutation point onward; prefer compacting only at clean phase boundaries."}}, {"@type": "Question", "name": "How do I estimate coding agent COGS per seat?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply expected turns/task * avg cached context * cache-read rate + uncached delta tokens, then test in Tab 1 with Cache Hit % set to 70%\u201385%."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">Δ$</span>
+        <span>AI FinOps Arbitrage Terminal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#calculator-workspace">Live Calculators</a>
+        <a href="../index.html#deploy-arbitrage">Cloud Providers</a>
+        <a href="../index.html#finops-guides">All 15 Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Terminal Home</a>
+      <span>/</span>
+      <a href="../index.html#finops-guides">FinOps Guides</a>
+      <span>/</span>
+      <span>Agent FinOps</span>
+    </nav>
+
+    <article class="article-shell">
+      <div class="eyebrow">Agent FinOps &bull; Control 20-turn tool-loop sprawl</div>
+      <h1>Coding Agent Token Budget Guide: Preventing Runaway Multi-Turn Context Growth</h1>
+      <div class="article-meta">
+        <span>Data Sync: 2026-12-17T12:33:26Z</span>
+        <span>7 min read</span>
+        <span>Sources: OpenRouter, RunPod, Vast.ai</span>
+      </div>
+
+      <p>Why autonomous coding agents experience quadratic O(N^2) token inflation across tool calls and how caching, diff truncation, and subagent delegation stop bill spikes.</p>
+
+      <section><h2>The Quadratic O(N^2) Context Explosion</h2><p>When a coding agent runs 20 sequential file reads, grep searches, and test runs, each turn re-sends the cumulative conversation history. Without truncation or caching, a 20-turn session re-bills early file outputs 15+ times:</p><div class="formula-box">Cumulative Input Tokens ~ N * SystemPrompt + (N * (N + 1) / 2) * AvgToolOutputTokens</div><div class="table-wrap"><table><thead><tr><th>Model</th><th class="num">Context</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th class="num">Cache Read / 1M</th><th class="num">Est. Monthly (200K reqs)</th></tr></thead><tbody><tr><td><strong>DeepSeek: DeepSeek V3.1</strong><br><span class="model-id">deepseek/deepseek-chat-v3.1</span></td><td class="num">164K</td><td class="num">$0.25</td><td class="num">$0.95</td><td class="num">$0.13</td><td class="num"><strong>$536.00</strong></td></tr><tr><td><strong>Qwen: Qwen3.7 Flash</strong><br><span class="model-id">qwen/qwen3.7-flash</span></td><td class="num">1M</td><td class="num">$0.0300</td><td class="num">$0.13</td><td class="num">$0.0060</td><td class="num"><strong>$49.60</strong></td></tr><tr><td><strong>Google: Gemini 2.5 Flash Lite</strong><br><span class="model-id">google/gemini-2.5-flash-lite</span></td><td class="num">1.05M</td><td class="num">$0.10</td><td class="num">$0.40</td><td class="num">$0.0100</td><td class="num"><strong>$142.00</strong></td></tr><tr><td><strong>OpenAI: GPT-4.1 Mini</strong><br><span class="model-id">openai/gpt-4.1-mini</span></td><td class="num">1.05M</td><td class="num">$0.40</td><td class="num">$1.60</td><td class="num">$0.10</td><td class="num"><strong>$676.00</strong></td></tr><tr><td><strong>Anthropic: Claude Sonnet 4.6</strong><br><span class="model-id">anthropic/claude-sonnet-4.6</span></td><td class="num">1M</td><td class="num">$3.00</td><td class="num">$15.00</td><td class="num">$0.30</td><td class="num"><strong>$4,740.00</strong></td></tr></tbody></table></div></section><section><h2>Four Essential Coding-Agent Cost Guardrails</h2><ul><li><strong>Hard Line-Range Reads:</strong> Never dump entire 3,000-line files; slice 150-line windows around grep matches.</li><li><strong>Subagent Summarization:</strong> Delegate noisy codebase exploration to a cheap fast model returning a 400-token structured brief to the frontier planner.</li><li><strong>Strict Per-Task Dollar Caps:</strong> Terminate or ask user confirmation when cumulative session spend crosses a configured ceiling.</li><li><strong>Cache Warmth Preservation:</strong> Keep tool definitions immutable mid-session so cache hit rates remain above 75%.</li></ul></section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>Why did one coding agent run cost $4 even on a $3/1M model?</h3><p>Thirty turns averaging 45,000 accumulated context tokens consumes 1.35M input tokens in a single task—highlighting why prompt caching and line-range slicing are critical.</p></div><div class="faq-item"><h3>Which models maximize coding agent ROI?</h3><p>Combining a frontier planner like Claude Sonnet (with 90% cache-read discount) and fast low-cost exploration/subagents like DeepSeek V3.1 or Gemini Flash Lite gives the best cost-to-success ratio.</p></div><div class="faq-item"><h3>Does truncating old tool outputs break prompt caching?</h3><p>Mutating earlier messages invalidates the prefix cache from the mutation point onward; prefer compacting only at clean phase boundaries.</p></div><div class="faq-item"><h3>How do I estimate coding agent COGS per seat?</h3><p>Multiply expected turns/task * avg cached context * cache-read rate + uncached delta tokens, then test in Tab 1 with Cache Hit % set to 70%–85%.</p></div>
+      </section>
+
+      <section class="callout" style="margin-top: 1.8rem;">
+        <strong>Run This Scenario Live:</strong> Plug your exact request volume, cache hit rate, and GPU node choice into the <a href="../index.html#calculator-workspace">Interactive Arbitrage Terminal</a> or deploy directly via <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">OpenRouter</a>, <a href="https://www.runpod.io/console/gpu-cloud" target="_blank" rel="noopener noreferrer">RunPod</a>, or <a href="https://cloud.vast.ai/" target="_blank" rel="noopener noreferrer">Vast.ai</a>. Also explore <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify Web Extraction Actors</a> and the <a href="https://khoaanh10.github.io/chrome-utility-extensions-suite/" target="_blank" rel="noopener noreferrer">Chrome Utility Extensions Suite</a>.
+      </section>
+
+      <section class="related-guides">
+        <h2 style="margin-top:0;">Continue Reading FinOps Playbooks</h2>
+        <div class="guides-grid">
+          <a class="guide-card" href="./10-batch-api-50-percent-discount-playbook.html"><span class="guide-cat">Async Workflows</span><h3>Batch API 50% Discount Playbook: Async Pipelines That Cut Bills in Half</h3><span class="guide-foot"><span>6+ live :batch SKUs tracked</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./11-openrouter-vs-direct-provider-billing.html"><span class="guide-cat">Billing &amp; Procurement</span><h3>OpenRouter vs Direct Provider Billing: Routing Overhead vs Velocity</h3><span class="guide-foot"><span>Single ledger vs 6 API contracts</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./12-qwen-vs-mistral-enterprise-cost.html"><span class="guide-cat">Open-Weight Models</span><h3>Qwen vs Mistral Enterprise Cost Analysis: API vs Self-Hosted Quantization</h3><span class="guide-foot"><span>From $0.0290/1M input</span><span>Read &rarr;</span></span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>AI FinOps Arbitrage Terminal</strong> &mdash; Live data updated daily.</div>
+      <div><a href="../index.html">Back to Interactive Calculator</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepSeek vs OpenAI Cost Arbitrage: Live Token Margin Analysis | AI FinOps Arbitrage</title>
+  <meta name="description" content="Live FinOps comparison of DeepSeek: DeepSeek V3.1 ($0.25/$0.95 per 1M) vs OpenAI: GPT-4o (2024-11-20) ($2.5/$10.0 per 1M).">
+  <link rel="canonical" href="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/01-deepseek-vs-openai-cost-arbitrage.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DeepSeek vs OpenAI Cost Arbitrage: Live Token Margin Analysis">
+  <meta property="og:description" content="Live FinOps comparison of DeepSeek: DeepSeek V3.1 ($0.25/$0.95 per 1M) vs OpenAI: GPT-4o (2024-11-20) ($2.5/$10.0 per 1M).">
+  <meta property="og:url" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/01-deepseek-vs-openai-cost-arbitrage.html">
+  <meta property="og:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DeepSeek vs OpenAI Cost Arbitrage: Live Token Margin Analysis">
+  <meta name="twitter:description" content="Live FinOps comparison of DeepSeek: DeepSeek V3.1 ($0.25/$0.95 per 1M) vs OpenAI: GPT-4o (2024-11-20) ($2.5/$10.0 per 1M).">
+  <meta name="twitter:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DeepSeek vs OpenAI Cost Arbitrage: Live Token Margin Analysis", "description": "Live FinOps comparison of DeepSeek: DeepSeek V3.1 ($0.25/$0.95 per 1M) vs OpenAI: GPT-4o (2024-11-20) ($2.5/$10.0 per 1M).", "dateModified": "2026-12-17T12:33:26Z", "datePublished": "2026-12-17T12:33:26Z", "image": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png", "mainEntityOfPage": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/01-deepseek-vs-openai-cost-arbitrage.html", "author": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}, "publisher": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much cheaper is DeepSeek V3.1 than GPT-4o at 1M requests/month?", "acceptedAnswer": {"@type": "Answer", "text": "At 2,000 input and 500 output tokens per request (2B input + 500M output tokens/month), OpenAI: GPT-4o (2024-11-20) costs $10,000.00/mo while DeepSeek: DeepSeek V3.1 costs $975.00/mo\u2014saving 90.2% before caching."}}, {"@type": "Question", "name": "Does DeepSeek support prompt caching discounts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Live OpenRouter telemetry reports cache read pricing at $0.13/1M tokens for DeepSeek: DeepSeek V3.1 compared to $0.25/1M uncached."}}, {"@type": "Question", "name": "When is OpenAI GPT-4.1 Nano or Mini better than DeepSeek?", "acceptedAnswer": {"@type": "Answer", "text": "When strict ultra-low time-to-first-token (TTFT) SLAs in US-East regions or native OpenAI Structured Outputs strict-mode compliance outweigh raw unit cost differences."}}, {"@type": "Question", "name": "Can I run DeepSeek and OpenAI behind one fallback key?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Using OpenRouter or an internal LiteLLM proxy lets you declare DeepSeek as primary and fall back to GPT-4o automatically on 429/5xx bursts."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">Δ$</span>
+        <span>AI FinOps Arbitrage Terminal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#calculator-workspace">Live Calculators</a>
+        <a href="../index.html#deploy-arbitrage">Cloud Providers</a>
+        <a href="../index.html#finops-guides">All 15 Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Terminal Home</a>
+      <span>/</span>
+      <a href="../index.html#finops-guides">FinOps Guides</a>
+      <span>/</span>
+      <span>Token Arbitrage</span>
+    </nav>
+
+    <article class="article-shell">
+      <div class="eyebrow">Token Arbitrage &bull; 90.2% lower monthly COGS</div>
+      <h1>DeepSeek vs OpenAI Cost Arbitrage: Live Token Margin Analysis</h1>
+      <div class="article-meta">
+        <span>Data Sync: 2026-12-17T12:33:26Z</span>
+        <span>7 min read</span>
+        <span>Sources: OpenRouter, RunPod, Vast.ai</span>
+      </div>
+
+      <p>Live FinOps comparison of DeepSeek: DeepSeek V3.1 ($0.25/$0.95 per 1M) vs OpenAI: GPT-4o (2024-11-20) ($2.5/$10.0 per 1M).</p>
+
+      <section><h2>Live Unit Economics: DeepSeek vs OpenAI Flagships</h2><p>On today's live OpenRouter feed (synced 2026-12-17T12:33:26Z), <strong>OpenAI: GPT-4o (2024-11-20)</strong> bills at <strong>$2.50/1M input</strong> and <strong>$10.00/1M output</strong>. By contrast, <strong>DeepSeek: DeepSeek V3.1</strong> clears at <strong>$0.25/1M input</strong> and <strong>$0.95/1M output</strong>—a structural <strong>90.2% unit cost reduction</strong> on mixed 4:1 workloads.</p><div class="table-wrap"><table><thead><tr><th>Model</th><th class="num">Context</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th class="num">Cache Read / 1M</th><th class="num">Est. Monthly (1000K reqs)</th></tr></thead><tbody><tr><td><strong>DeepSeek: DeepSeek V3.1</strong><br><span class="model-id">deepseek/deepseek-chat-v3.1</span></td><td class="num">164K</td><td class="num">$0.25</td><td class="num">$0.95</td><td class="num">$0.13</td><td class="num"><strong>$975.00</strong></td></tr><tr><td><strong>DeepSeek: R1 0528</strong><br><span class="model-id">deepseek/deepseek-r1-0528</span></td><td class="num">164K</td><td class="num">$0.50</td><td class="num">$2.15</td><td class="num">$0.35</td><td class="num"><strong>$2,075.00</strong></td></tr><tr><td><strong>OpenAI: GPT-4.1 Nano</strong><br><span class="model-id">openai/gpt-4.1-nano</span></td><td class="num">1.05M</td><td class="num">$0.10</td><td class="num">$0.40</td><td class="num">$0.0300</td><td class="num"><strong>$400.00</strong></td></tr><tr><td><strong>OpenAI: GPT-4o-mini</strong><br><span class="model-id">openai/gpt-4o-mini</span></td><td class="num">128K</td><td class="num">$0.15</td><td class="num">$0.60</td><td class="num">$0.075</td><td class="num"><strong>$600.00</strong></td></tr><tr><td><strong>OpenAI: GPT-4.1 Mini</strong><br><span class="model-id">openai/gpt-4.1-mini</span></td><td class="num">1.05M</td><td class="num">$0.40</td><td class="num">$1.60</td><td class="num">$0.10</td><td class="num"><strong>$1,600.00</strong></td></tr><tr><td><strong>OpenAI: GPT-4o (2024-11-20)</strong><br><span class="model-id">openai/gpt-4o-2024-11-20</span></td><td class="num">128K</td><td class="num">$2.50</td><td class="num">$10.00</td><td class="num">$1.25</td><td class="num"><strong>$10,000.00</strong></td></tr></tbody></table></div></section><section><h2>When Reasoning Overhead Shifts the Arbitrage Curve</h2><p>Cheap per-token list prices hide a subtle FinOps trap: reasoning models expand hidden chain-of-thought tokens billed at the <strong>output token rate</strong>. If a reasoning model emits 2,200 internal tokens to return a 300-token answer, effective output cost multiplies by 8.3x. Always benchmark <em>total billed tokens per resolved ticket</em> rather than raw $/1M sticker prices.</p><div class="formula-box">Effective Cost / Request = (InputTokens * InputRate + (VisibleOut + ThinkingTokens) * OutputRate) / 1,000,000</div></section><section><h2>Production Migration Blueprint</h2><ul><li><strong>Stage 1 (Shadow Evaluation):</strong> Replay 5,000 production prompts asynchronously against DeepSeek V3.1 and GPT-4.1 Mini; measure schema validity and JSON pass rate.</li><li><strong>Stage 2 (Confidence Gating):</strong> Route 80% of deterministic classification, summarization, and SQL drafting to DeepSeek while retaining GPT-4o / Claude Sonnet exclusively for high-ambiguity escalations.</li><li><strong>Stage 3 (Cache Alignment):</strong> Pin system prompts at the top of message arrays to capture provider cache-read pricing automatically.</li></ul></section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>How much cheaper is DeepSeek V3.1 than GPT-4o at 1M requests/month?</h3><p>At 2,000 input and 500 output tokens per request (2B input + 500M output tokens/month), OpenAI: GPT-4o (2024-11-20) costs $10,000.00/mo while DeepSeek: DeepSeek V3.1 costs $975.00/mo—saving 90.2% before caching.</p></div><div class="faq-item"><h3>Does DeepSeek support prompt caching discounts?</h3><p>Yes. Live OpenRouter telemetry reports cache read pricing at $0.13/1M tokens for DeepSeek: DeepSeek V3.1 compared to $0.25/1M uncached.</p></div><div class="faq-item"><h3>When is OpenAI GPT-4.1 Nano or Mini better than DeepSeek?</h3><p>When strict ultra-low time-to-first-token (TTFT) SLAs in US-East regions or native OpenAI Structured Outputs strict-mode compliance outweigh raw unit cost differences.</p></div><div class="faq-item"><h3>Can I run DeepSeek and OpenAI behind one fallback key?</h3><p>Yes. Using OpenRouter or an internal LiteLLM proxy lets you declare DeepSeek as primary and fall back to GPT-4o automatically on 429/5xx bursts.</p></div>
+      </section>
+
+      <section class="callout" style="margin-top: 1.8rem;">
+        <strong>Run This Scenario Live:</strong> Plug your exact request volume, cache hit rate, and GPU node choice into the <a href="../index.html#calculator-workspace">Interactive Arbitrage Terminal</a> or deploy directly via <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">OpenRouter</a>, <a href="https://www.runpod.io/console/gpu-cloud" target="_blank" rel="noopener noreferrer">RunPod</a>, or <a href="https://cloud.vast.ai/" target="_blank" rel="noopener noreferrer">Vast.ai</a>. Also explore <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify Web Extraction Actors</a> and the <a href="https://khoaanh10.github.io/chrome-utility-extensions-suite/" target="_blank" rel="noopener noreferrer">Chrome Utility Extensions Suite</a>.
+      </section>
+
+      <section class="related-guides">
+        <h2 style="margin-top:0;">Continue Reading FinOps Playbooks</h2>
+        <div class="guides-grid">
+          <a class="guide-card" href="./02-claude-vs-gemini-long-context-pricing.html"><span class="guide-cat">Long Context FinOps</span><h3>Claude vs Gemini Long-Context Pricing: 128K to 1M Token Economics</h3><span class="guide-foot"><span>$7,500.00 vs $225.00 / mo</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./03-h100-vs-rtx4090-vllm-economics.html"><span class="guide-cat">GPU Infrastructure</span><h3>NVIDIA H100 vs RTX 4090 vLLM Inference Economics</h3><span class="guide-foot"><span>$1.99/hr vs $0.34/hr</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./04-prompt-caching-roi-guide.html"><span class="guide-cat">Cost Optimization</span><h3>Prompt Caching ROI Guide: Structuring Prefixes for 50%–90% Input Savings</h3><span class="guide-foot"><span>Up to 90% input token savings</span><span>Read &rarr;</span></span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>AI FinOps Arbitrage Terminal</strong> &mdash; Live data updated daily.</div>
+      <div><a href="../index.html">Back to Interactive Calculator</a></div>
+    </div>
+  </footer>
+</body>
+</html>

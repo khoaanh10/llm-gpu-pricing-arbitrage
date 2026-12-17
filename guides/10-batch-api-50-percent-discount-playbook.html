@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batch API 50% Discount Playbook: Async Pipelines That Cut Bills in Half | AI FinOps Arbitrage</title>
+  <meta name="description" content="Identify offline AI workloads eligible for 50% Batch API discounts across OpenAI, Anthropic, and Mistral using live batch pricing tiers.">
+  <link rel="canonical" href="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/10-batch-api-50-percent-discount-playbook.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Batch API 50% Discount Playbook: Async Pipelines That Cut Bills in Half">
+  <meta property="og:description" content="Identify offline AI workloads eligible for 50% Batch API discounts across OpenAI, Anthropic, and Mistral using live batch pricing tiers.">
+  <meta property="og:url" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/10-batch-api-50-percent-discount-playbook.html">
+  <meta property="og:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Batch API 50% Discount Playbook: Async Pipelines That Cut Bills in Half">
+  <meta name="twitter:description" content="Identify offline AI workloads eligible for 50% Batch API discounts across OpenAI, Anthropic, and Mistral using live batch pricing tiers.">
+  <meta name="twitter:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Batch API 50% Discount Playbook: Async Pipelines That Cut Bills in Half", "description": "Identify offline AI workloads eligible for 50% Batch API discounts across OpenAI, Anthropic, and Mistral using live batch pricing tiers.", "dateModified": "2026-12-17T12:33:26Z", "datePublished": "2026-12-17T12:33:26Z", "image": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png", "mainEntityOfPage": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/10-batch-api-50-percent-discount-playbook.html", "author": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}, "publisher": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do Batch APIs stack with prompt caching discounts?", "acceptedAnswer": {"@type": "Answer", "text": "Provider rules vary, though batch pricing already slices base uncached input and output rates by 50%, making it ideal for diverse non-overlapping prompts."}}, {"@type": "Question", "name": "How fast do Batch jobs actually finish?", "acceptedAnswer": {"@type": "Answer", "text": "While formal SLAs allow up to 24 hours, off-peak queues frequently drain within 1\u20134 hours."}}, {"@type": "Question", "name": "Can batch APIs replace self-hosted GPUs for nightly jobs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes\u2014before renting extra GPUs solely for bulk offline processing, compare against 50%-discounted `:batch` endpoints which carry zero idle cost."}}, {"@type": "Question", "name": "How can I inspect `:batch` variants in the calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Check the 'Include :batch variants' box in Tab 1 to compare synchronous vs batch rates side by side."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">Δ$</span>
+        <span>AI FinOps Arbitrage Terminal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#calculator-workspace">Live Calculators</a>
+        <a href="../index.html#deploy-arbitrage">Cloud Providers</a>
+        <a href="../index.html#finops-guides">All 15 Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Terminal Home</a>
+      <span>/</span>
+      <a href="../index.html#finops-guides">FinOps Guides</a>
+      <span>/</span>
+      <span>Async Workflows</span>
+    </nav>
+
+    <article class="article-shell">
+      <div class="eyebrow">Async Workflows &bull; 6+ live :batch SKUs tracked</div>
+      <h1>Batch API 50% Discount Playbook: Async Pipelines That Cut Bills in Half</h1>
+      <div class="article-meta">
+        <span>Data Sync: 2026-12-17T12:33:26Z</span>
+        <span>6 min read</span>
+        <span>Sources: OpenRouter, RunPod, Vast.ai</span>
+      </div>
+
+      <p>Identify offline AI workloads eligible for 50% Batch API discounts across OpenAI, Anthropic, and Mistral using live batch pricing tiers.</p>
+
+      <section><h2>Live Batch Pricing Tiers in Today&#x27;s Market</h2><p>Asynchronous Batch APIs trade 24-hour SLA completion windows for an instant <strong>50% reduction</strong> on both input and output tokens—with zero model quality compromise. Live `:batch` variants currently tracked:</p><div class="table-wrap"><table><thead><tr><th>Model</th><th class="num">Context</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th class="num">Cache Read / 1M</th><th class="num">Est. Monthly (1000K reqs)</th></tr></thead><tbody><tr><td><strong>Z.ai: GLM 5.3 Flash (batch)</strong><br><span class="model-id">z-ai/glm-5.3-flash:batch</span></td><td class="num">1.05M</td><td class="num">$0.0230</td><td class="num">$0.068</td><td class="num">$0.0090</td><td class="num"><strong>$80.00</strong></td></tr><tr><td><strong>OpenAI: gpt-oss-20b (batch)</strong><br><span class="model-id">openai/gpt-oss-20b:batch</span></td><td class="num">131K</td><td class="num">$0.0240</td><td class="num">$0.112</td><td class="num">N/A</td><td class="num"><strong>$104.00</strong></td></tr><tr><td><strong>OpenAI: gpt-oss-120b (batch)</strong><br><span class="model-id">openai/gpt-oss-120b:batch</span></td><td class="num">131K</td><td class="num">$0.0296</td><td class="num">$0.136</td><td class="num">N/A</td><td class="num"><strong>$127.20</strong></td></tr><tr><td><strong>DeepSeek: DeepSeek V4.1 Flash 1017 (batch)</strong><br><span class="model-id">deepseek/deepseek-v4.1-flash-1017:batch</span></td><td class="num">1.05M</td><td class="num">$0.0350</td><td class="num">$0.149</td><td class="num">$0.0029</td><td class="num"><strong>$144.50</strong></td></tr><tr><td><strong>DeepSeek: DeepSeek V4 Flash 0731 (batch)</strong><br><span class="model-id">deepseek/deepseek-v4-flash-0731:batch</span></td><td class="num">1.05M</td><td class="num">$0.0480</td><td class="num">$0.144</td><td class="num">$0.0120</td><td class="num"><strong>$168.00</strong></td></tr><tr><td><strong>DeepSeek: DeepSeek V4.1 Flash 1214 (batch)</strong><br><span class="model-id">deepseek/deepseek-v4.1-flash-1214:batch</span></td><td class="num">1.05M</td><td class="num">$0.05</td><td class="num">$0.15</td><td class="num">$0.00</td><td class="num"><strong>$175.00</strong></td></tr></tbody></table></div></section><section><h2>High-Value Workloads to Move Off Synchronous Endpoints</h2><ul><li>Nightly CRM enrichment, catalog attribute extraction, and taxonomy tagging</li><li>Offline evaluation suites, golden-set regression runs, and synthetic training data generation</li><li>Document OCR post-processing, legal clause indexing, and weekly executive digest generation</li></ul></section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>Do Batch APIs stack with prompt caching discounts?</h3><p>Provider rules vary, though batch pricing already slices base uncached input and output rates by 50%, making it ideal for diverse non-overlapping prompts.</p></div><div class="faq-item"><h3>How fast do Batch jobs actually finish?</h3><p>While formal SLAs allow up to 24 hours, off-peak queues frequently drain within 1–4 hours.</p></div><div class="faq-item"><h3>Can batch APIs replace self-hosted GPUs for nightly jobs?</h3><p>Yes—before renting extra GPUs solely for bulk offline processing, compare against 50%-discounted `:batch` endpoints which carry zero idle cost.</p></div><div class="faq-item"><h3>How can I inspect `:batch` variants in the calculator?</h3><p>Check the &#x27;Include :batch variants&#x27; box in Tab 1 to compare synchronous vs batch rates side by side.</p></div>
+      </section>
+
+      <section class="callout" style="margin-top: 1.8rem;">
+        <strong>Run This Scenario Live:</strong> Plug your exact request volume, cache hit rate, and GPU node choice into the <a href="../index.html#calculator-workspace">Interactive Arbitrage Terminal</a> or deploy directly via <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">OpenRouter</a>, <a href="https://www.runpod.io/console/gpu-cloud" target="_blank" rel="noopener noreferrer">RunPod</a>, or <a href="https://cloud.vast.ai/" target="_blank" rel="noopener noreferrer">Vast.ai</a>. Also explore <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify Web Extraction Actors</a> and the <a href="https://khoaanh10.github.io/chrome-utility-extensions-suite/" target="_blank" rel="noopener noreferrer">Chrome Utility Extensions Suite</a>.
+      </section>
+
+      <section class="related-guides">
+        <h2 style="margin-top:0;">Continue Reading FinOps Playbooks</h2>
+        <div class="guides-grid">
+          <a class="guide-card" href="./11-openrouter-vs-direct-provider-billing.html"><span class="guide-cat">Billing &amp; Procurement</span><h3>OpenRouter vs Direct Provider Billing: Routing Overhead vs Velocity</h3><span class="guide-foot"><span>Single ledger vs 6 API contracts</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./12-qwen-vs-mistral-enterprise-cost.html"><span class="guide-cat">Open-Weight Models</span><h3>Qwen vs Mistral Enterprise Cost Analysis: API vs Self-Hosted Quantization</h3><span class="guide-foot"><span>From $0.0290/1M input</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./13-high-volume-extraction-llm-costs.html"><span class="guide-cat">Data Pipelines</span><h3>High-Volume Document Extraction Costs: Optimizing Input-Heavy Pipelines</h3><span class="guide-foot"><span>Process 10M docs under budget</span><span>Read &rarr;</span></span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>AI FinOps Arbitrage Terminal</strong> &mdash; Live data updated daily.</div>
+      <div><a href="../index.html">Back to Interactive Calculator</a></div>
+    </div>
+  </footer>
+</body>
+</html>

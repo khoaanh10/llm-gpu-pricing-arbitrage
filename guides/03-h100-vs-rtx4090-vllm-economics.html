@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NVIDIA H100 vs RTX 4090 vLLM Inference Economics | AI FinOps Arbitrage</title>
+  <meta name="description" content="Compare HBM3 memory bandwidth, continuous batching throughput, and $/VRAM-GB/hr between H100, RTX 4090, L40S, and MI300X on live RunPod &amp; Vast.ai data.">
+  <link rel="canonical" href="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/03-h100-vs-rtx4090-vllm-economics.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="NVIDIA H100 vs RTX 4090 vLLM Inference Economics">
+  <meta property="og:description" content="Compare HBM3 memory bandwidth, continuous batching throughput, and $/VRAM-GB/hr between H100, RTX 4090, L40S, and MI300X on live RunPod &amp; Vast.ai data.">
+  <meta property="og:url" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/03-h100-vs-rtx4090-vllm-economics.html">
+  <meta property="og:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NVIDIA H100 vs RTX 4090 vLLM Inference Economics">
+  <meta name="twitter:description" content="Compare HBM3 memory bandwidth, continuous batching throughput, and $/VRAM-GB/hr between H100, RTX 4090, L40S, and MI300X on live RunPod &amp; Vast.ai data.">
+  <meta name="twitter:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NVIDIA H100 vs RTX 4090 vLLM Inference Economics", "description": "Compare HBM3 memory bandwidth, continuous batching throughput, and $/VRAM-GB/hr between H100, RTX 4090, L40S, and MI300X on live RunPod & Vast.ai data.", "dateModified": "2026-12-17T12:33:26Z", "datePublished": "2026-12-17T12:33:26Z", "image": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png", "mainEntityOfPage": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/03-h100-vs-rtx4090-vllm-economics.html", "author": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}, "publisher": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a single RTX 4090 serve a 70B model in production?", "acceptedAnswer": {"@type": "Answer", "text": "Not at acceptable context lengths. A 70B 4-bit quantized model needs ~40 GB just for weights before KV cache, requiring either 2x RTX 4090, an L40S (48 GB), or an A100/H100 (80 GB)."}}, {"@type": "Question", "name": "When does H100 beat a cluster of RTX 4090s?", "acceptedAnswer": {"@type": "Answer", "text": "Once model weights exceed 24 GB or concurrency exceeds 20\u201340 parallel requests, single-node NVLink/HBM3 on H100 eliminates tensor-parallel PCIe overhead and wins on cost per served token."}}, {"@type": "Question", "name": "How do I compare heterogeneous GPUs fairly?", "acceptedAnswer": {"@type": "Answer", "text": "Start with $/VRAM-GB/hr for memory capacity sizing, then divide hourly cost by measured vLLM output tokens/sec at your target p95 time-per-output-token (TPOT)."}}, {"@type": "Question", "name": "Is AMD MI300X viable for vLLM?", "acceptedAnswer": {"@type": "Answer", "text": "Yes\u2014with 192 GB HBM3, a single MI300X hosts unquantized 70B models or dense KV caches without multi-GPU sharding complexity."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">Δ$</span>
+        <span>AI FinOps Arbitrage Terminal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#calculator-workspace">Live Calculators</a>
+        <a href="../index.html#deploy-arbitrage">Cloud Providers</a>
+        <a href="../index.html#finops-guides">All 15 Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Terminal Home</a>
+      <span>/</span>
+      <a href="../index.html#finops-guides">FinOps Guides</a>
+      <span>/</span>
+      <span>GPU Infrastructure</span>
+    </nav>
+
+    <article class="article-shell">
+      <div class="eyebrow">GPU Infrastructure &bull; $1.99/hr vs $0.34/hr</div>
+      <h1>NVIDIA H100 vs RTX 4090 vLLM Inference Economics</h1>
+      <div class="article-meta">
+        <span>Data Sync: 2026-12-17T12:33:26Z</span>
+        <span>8 min read</span>
+        <span>Sources: OpenRouter, RunPod, Vast.ai</span>
+      </div>
+
+      <p>Compare HBM3 memory bandwidth, continuous batching throughput, and $/VRAM-GB/hr between H100, RTX 4090, L40S, and MI300X on live RunPod &amp; Vast.ai data.</p>
+
+      <section><h2>Live Cloud GPU Pricing Snapshot</h2><p>Choosing between datacenter HBM GPUs (H100, A100, MI300X) and prosumer GDDR6X cards (RTX 4090, RTX 5090) depends on whether your bottleneck is <strong>weight capacity (VRAM)</strong> or <strong>decode memory bandwidth (GB/s)</strong>.</p><div class="table-wrap"><table><thead><tr><th>Marketplace</th><th>GPU Configuration</th><th class="num">VRAM</th><th class="num">Hourly $/hr</th><th class="num">$/VRAM-GB/hr</th><th class="num">24/7 Monthly</th><th>Region</th></tr></thead><tbody><tr><td><span class="badge badge-runpod">RUNPOD</span></td><td><strong>NVIDIA GeForce RTX 4090</strong></td><td class="num">24.0 GB</td><td class="num">$0.340</td><td class="num">$0.0142</td><td class="num">$248</td><td>RunPod Global Cloud</td></tr><tr><td><span class="badge badge-vastai">VASTAI</span></td><td><strong>RTX 4090 (2x)</strong></td><td class="num">96.0 GB</td><td class="num">$0.882</td><td class="num">$0.0092</td><td class="num">$644</td><td>Japan, JP</td></tr><tr><td><span class="badge badge-vastai">VASTAI</span></td><td><strong>RTX 5090 (1x)</strong></td><td class="num">31.8 GB</td><td class="num">$0.468</td><td class="num">$0.0147</td><td class="num">$342</td><td>California, US</td></tr><tr><td><span class="badge badge-runpod">RUNPOD</span></td><td><strong>NVIDIA L40S</strong></td><td class="num">48.0 GB</td><td class="num">$0.790</td><td class="num">$0.0165</td><td class="num">$577</td><td>RunPod Global Cloud</td></tr><tr><td><span class="badge badge-runpod">RUNPOD</span></td><td><strong>NVIDIA A100 80GB PCIe</strong></td><td class="num">80.0 GB</td><td class="num">$1.190</td><td class="num">$0.0149</td><td class="num">$869</td><td>RunPod Global Cloud</td></tr><tr><td><span class="badge badge-runpod">RUNPOD</span></td><td><strong>NVIDIA H100 PCIe</strong></td><td class="num">80.0 GB</td><td class="num">$1.990</td><td class="num">$0.0249</td><td class="num">$1,453</td><td>RunPod Global Cloud</td></tr><tr><td><span class="badge badge-runpod">RUNPOD</span></td><td><strong>AMD Instinct MI300X OAM</strong></td><td class="num">192.0 GB</td><td class="num">$0.500</td><td class="num">$0.0026</td><td class="num">$365</td><td>RunPod Global Cloud</td></tr></tbody></table></div></section><section><h2>Memory Bandwidth Determines Decode Ceiling</h2><p>LLM token generation (decode) is strictly memory-bandwidth bound at low batch sizes. An RTX 4090 delivers ~1,008 GB/s across 24 GB VRAM—ideal for quantized 7B–14B models (AWQ/FP8) serving moderate concurrency. An H100 SXM delivers ~3,350 GB/s across 80 GB HBM3 plus native FP8 Tensor Cores, sustaining far higher concurrent batch sizes under vLLM PagedAttention without KV-cache thrashing.</p><div class="formula-box">24/7 Monthly Hardware Floor: H100 ($1,453/mo) vs RTX 4090 ($248/mo)</div></section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>Can a single RTX 4090 serve a 70B model in production?</h3><p>Not at acceptable context lengths. A 70B 4-bit quantized model needs ~40 GB just for weights before KV cache, requiring either 2x RTX 4090, an L40S (48 GB), or an A100/H100 (80 GB).</p></div><div class="faq-item"><h3>When does H100 beat a cluster of RTX 4090s?</h3><p>Once model weights exceed 24 GB or concurrency exceeds 20–40 parallel requests, single-node NVLink/HBM3 on H100 eliminates tensor-parallel PCIe overhead and wins on cost per served token.</p></div><div class="faq-item"><h3>How do I compare heterogeneous GPUs fairly?</h3><p>Start with $/VRAM-GB/hr for memory capacity sizing, then divide hourly cost by measured vLLM output tokens/sec at your target p95 time-per-output-token (TPOT).</p></div><div class="faq-item"><h3>Is AMD MI300X viable for vLLM?</h3><p>Yes—with 192 GB HBM3, a single MI300X hosts unquantized 70B models or dense KV caches without multi-GPU sharding complexity.</p></div>
+      </section>
+
+      <section class="callout" style="margin-top: 1.8rem;">
+        <strong>Run This Scenario Live:</strong> Plug your exact request volume, cache hit rate, and GPU node choice into the <a href="../index.html#calculator-workspace">Interactive Arbitrage Terminal</a> or deploy directly via <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">OpenRouter</a>, <a href="https://www.runpod.io/console/gpu-cloud" target="_blank" rel="noopener noreferrer">RunPod</a>, or <a href="https://cloud.vast.ai/" target="_blank" rel="noopener noreferrer">Vast.ai</a>. Also explore <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify Web Extraction Actors</a> and the <a href="https://khoaanh10.github.io/chrome-utility-extensions-suite/" target="_blank" rel="noopener noreferrer">Chrome Utility Extensions Suite</a>.
+      </section>
+
+      <section class="related-guides">
+        <h2 style="margin-top:0;">Continue Reading FinOps Playbooks</h2>
+        <div class="guides-grid">
+          <a class="guide-card" href="./04-prompt-caching-roi-guide.html"><span class="guide-cat">Cost Optimization</span><h3>Prompt Caching ROI Guide: Structuring Prefixes for 50%–90% Input Savings</h3><span class="guide-foot"><span>Up to 90% input token savings</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./05-self-hosted-llama-vs-api-breakeven.html"><span class="guide-cat">Build vs Buy</span><h3>Self-Hosted Llama vs Closed API Break-Even: Utilization &amp; Concurrency Math</h3><span class="guide-foot"><span>Exact M-token crossover math</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./06-runpod-vs-vastai-spot-gpu-guide.html"><span class="guide-cat">Cloud GPU Arbitrage</span><h3>RunPod vs Vast.ai Spot GPU Arbitrage: Reliability, Ingress &amp; Multi-GPU Pricing</h3><span class="guide-foot"><span>47 RunPod vs 64 Vast rigs</span><span>Read &rarr;</span></span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>AI FinOps Arbitrage Terminal</strong> &mdash; Live data updated daily.</div>
+      <div><a href="../index.html">Back to Interactive Calculator</a></div>
+    </div>
+  </footer>
+</body>
+</html>

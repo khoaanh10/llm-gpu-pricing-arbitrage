@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qwen vs Mistral Enterprise Cost Analysis: API vs Self-Hosted Quantization | AI FinOps Arbitrage</title>
+  <meta name="description" content="Head-to-head pricing comparison of Qwen3 / Qwen 2.5 72B vs Mistral Large, Small 24B, and Nemo across hosted APIs and dedicated GPU pods.">
+  <link rel="canonical" href="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/12-qwen-vs-mistral-enterprise-cost.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Qwen vs Mistral Enterprise Cost Analysis: API vs Self-Hosted Quantization">
+  <meta property="og:description" content="Head-to-head pricing comparison of Qwen3 / Qwen 2.5 72B vs Mistral Large, Small 24B, and Nemo across hosted APIs and dedicated GPU pods.">
+  <meta property="og:url" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/12-qwen-vs-mistral-enterprise-cost.html">
+  <meta property="og:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Qwen vs Mistral Enterprise Cost Analysis: API vs Self-Hosted Quantization">
+  <meta name="twitter:description" content="Head-to-head pricing comparison of Qwen3 / Qwen 2.5 72B vs Mistral Large, Small 24B, and Nemo across hosted APIs and dedicated GPU pods.">
+  <meta name="twitter:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Qwen vs Mistral Enterprise Cost Analysis: API vs Self-Hosted Quantization", "description": "Head-to-head pricing comparison of Qwen3 / Qwen 2.5 72B vs Mistral Large, Small 24B, and Nemo across hosted APIs and dedicated GPU pods.", "dateModified": "2026-12-17T12:33:26Z", "datePublished": "2026-12-17T12:33:26Z", "image": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png", "mainEntityOfPage": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/12-qwen-vs-mistral-enterprise-cost.html", "author": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}, "publisher": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which open-weight ecosystem is cheaper on hosted APIs?", "acceptedAnswer": {"@type": "Answer", "text": "At the ultra-budget tier, Mistral: Mistral Nemo ($0.0290/$0.0300) and Qwen: Qwen3.7 Flash ($0.0300/$0.13) both clear well under $0.50/1M blended."}}, {"@type": "Question", "name": "Is 4-bit AWQ safe for structured JSON extraction?", "acceptedAnswer": {"@type": "Answer", "text": "Yes for 32B\u201372B models when paired with constrained decoding (Outlines / xgrammar); for smaller 7B\u20139B models prefer FP8 or BF16."}}, {"@type": "Question", "name": "Where does Mistral excel for European enterprises?", "acceptedAnswer": {"@type": "Answer", "text": "GDPR data residency options, predictable EU compliance posture, and strong multilingual latency across European cloud regions."}}, {"@type": "Question", "name": "How do I compare Qwen/Mistral APIs against renting a GPU?", "acceptedAnswer": {"@type": "Answer", "text": "Plug your exact monthly millions of tokens into Tab 3 alongside live RunPod L40S or A100 rates."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">Δ$</span>
+        <span>AI FinOps Arbitrage Terminal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#calculator-workspace">Live Calculators</a>
+        <a href="../index.html#deploy-arbitrage">Cloud Providers</a>
+        <a href="../index.html#finops-guides">All 15 Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Terminal Home</a>
+      <span>/</span>
+      <a href="../index.html#finops-guides">FinOps Guides</a>
+      <span>/</span>
+      <span>Open-Weight Models</span>
+    </nav>
+
+    <article class="article-shell">
+      <div class="eyebrow">Open-Weight Models &bull; From $0.0290/1M input</div>
+      <h1>Qwen vs Mistral Enterprise Cost Analysis: API vs Self-Hosted Quantization</h1>
+      <div class="article-meta">
+        <span>Data Sync: 2026-12-17T12:33:26Z</span>
+        <span>7 min read</span>
+        <span>Sources: OpenRouter, RunPod, Vast.ai</span>
+      </div>
+
+      <p>Head-to-head pricing comparison of Qwen3 / Qwen 2.5 72B vs Mistral Large, Small 24B, and Nemo across hosted APIs and dedicated GPU pods.</p>
+
+      <section><h2>Live Hosted API Rates: Qwen vs Mistral</h2><p>Both Alibaba's Qwen family and Mistral AI offer aggressive commercial endpoints alongside permissive open-weight checkpoints suitable for private VPC deployment:</p><div class="table-wrap"><table><thead><tr><th>Model</th><th class="num">Context</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th class="num">Cache Read / 1M</th><th class="num">Est. Monthly (1000K reqs)</th></tr></thead><tbody><tr><td><strong>Mistral: Mistral Nemo</strong><br><span class="model-id">mistralai/mistral-nemo</span></td><td class="num">131K</td><td class="num">$0.0290</td><td class="num">$0.0300</td><td class="num">N/A</td><td class="num"><strong>$73.00</strong></td></tr><tr><td><strong>Qwen: Qwen3.7 Flash</strong><br><span class="model-id">qwen/qwen3.7-flash</span></td><td class="num">1M</td><td class="num">$0.0300</td><td class="num">$0.13</td><td class="num">$0.0060</td><td class="num"><strong>$125.00</strong></td></tr><tr><td><strong>Mistral: Mistral Small 3.2 24B</strong><br><span class="model-id">mistralai/mistral-small-3.2-24b-instruct</span></td><td class="num">131K</td><td class="num">$0.075</td><td class="num">$0.20</td><td class="num">N/A</td><td class="num"><strong>$250.00</strong></td></tr><tr><td><strong>Qwen2.5 72B Instruct</strong><br><span class="model-id">qwen/qwen-2.5-72b-instruct</span></td><td class="num">33K</td><td class="num">$0.36</td><td class="num">$0.40</td><td class="num">N/A</td><td class="num"><strong>$920.00</strong></td></tr><tr><td><strong>Mistral: Mistral Large 3 2512</strong><br><span class="model-id">mistralai/mistral-large-2512</span></td><td class="num">262K</td><td class="num">$0.50</td><td class="num">$1.50</td><td class="num">$0.05</td><td class="num"><strong>$1,750.00</strong></td></tr></tbody></table></div></section><section><h2>Quantized Deployment Sizing on Live GPUs</h2><p>A 24B–32B class model (Mistral Small 24B / Qwen 32B) in FP8/AWQ fits comfortably on a single <strong>48 GB L40S ($0.79/hr)</strong> or <strong>24 GB RTX 4090 ($0.34/hr)</strong> at 4-bit precision, whereas 72B+ models need an <strong>80 GB A100/H100</strong> for healthy KV-cache concurrency.</p></section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>Which open-weight ecosystem is cheaper on hosted APIs?</h3><p>At the ultra-budget tier, Mistral: Mistral Nemo ($0.0290/$0.0300) and Qwen: Qwen3.7 Flash ($0.0300/$0.13) both clear well under $0.50/1M blended.</p></div><div class="faq-item"><h3>Is 4-bit AWQ safe for structured JSON extraction?</h3><p>Yes for 32B–72B models when paired with constrained decoding (Outlines / xgrammar); for smaller 7B–9B models prefer FP8 or BF16.</p></div><div class="faq-item"><h3>Where does Mistral excel for European enterprises?</h3><p>GDPR data residency options, predictable EU compliance posture, and strong multilingual latency across European cloud regions.</p></div><div class="faq-item"><h3>How do I compare Qwen/Mistral APIs against renting a GPU?</h3><p>Plug your exact monthly millions of tokens into Tab 3 alongside live RunPod L40S or A100 rates.</p></div>
+      </section>
+
+      <section class="callout" style="margin-top: 1.8rem;">
+        <strong>Run This Scenario Live:</strong> Plug your exact request volume, cache hit rate, and GPU node choice into the <a href="../index.html#calculator-workspace">Interactive Arbitrage Terminal</a> or deploy directly via <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">OpenRouter</a>, <a href="https://www.runpod.io/console/gpu-cloud" target="_blank" rel="noopener noreferrer">RunPod</a>, or <a href="https://cloud.vast.ai/" target="_blank" rel="noopener noreferrer">Vast.ai</a>. Also explore <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify Web Extraction Actors</a> and the <a href="https://khoaanh10.github.io/chrome-utility-extensions-suite/" target="_blank" rel="noopener noreferrer">Chrome Utility Extensions Suite</a>.
+      </section>
+
+      <section class="related-guides">
+        <h2 style="margin-top:0;">Continue Reading FinOps Playbooks</h2>
+        <div class="guides-grid">
+          <a class="guide-card" href="./13-high-volume-extraction-llm-costs.html"><span class="guide-cat">Data Pipelines</span><h3>High-Volume Document Extraction Costs: Optimizing Input-Heavy Pipelines</h3><span class="guide-foot"><span>Process 10M docs under budget</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./14-fine-tuning-vs-long-prompt-economics.html"><span class="guide-cat">Optimization Strategy</span><h3>Fine-Tuning vs Long-Prompt Economics: When Weight Adaptation Beats Few-Shot</h3><span class="guide-foot"><span>Payback in &lt;30 days at scale</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./15-startup-ai-cogs-audit-checklist.html"><span class="guide-cat">Executive FinOps</span><h3>Startup AI COGS Audit Checklist: Protecting 70%+ SaaS Gross Margins</h3><span class="guide-foot"><span>Protect 70%+ SaaS gross margins</span><span>Read &rarr;</span></span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>AI FinOps Arbitrage Terminal</strong> &mdash; Live data updated daily.</div>
+      <div><a href="../index.html">Back to Interactive Calculator</a></div>
+    </div>
+  </footer>
+</body>
+</html>

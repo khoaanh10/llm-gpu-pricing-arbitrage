@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Caching ROI Guide: Structuring Prefixes for 50%–90% Input Savings | AI FinOps Arbitrage</title>
+  <meta name="description" content="Exact math for prompt cache hit rates, TTL break-even thresholds, and prefix layout patterns across Anthropic, OpenAI, Google Gemini, and DeepSeek.">
+  <link rel="canonical" href="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/04-prompt-caching-roi-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Prompt Caching ROI Guide: Structuring Prefixes for 50%–90% Input Savings">
+  <meta property="og:description" content="Exact math for prompt cache hit rates, TTL break-even thresholds, and prefix layout patterns across Anthropic, OpenAI, Google Gemini, and DeepSeek.">
+  <meta property="og:url" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/04-prompt-caching-roi-guide.html">
+  <meta property="og:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prompt Caching ROI Guide: Structuring Prefixes for 50%–90% Input Savings">
+  <meta name="twitter:description" content="Exact math for prompt cache hit rates, TTL break-even thresholds, and prefix layout patterns across Anthropic, OpenAI, Google Gemini, and DeepSeek.">
+  <meta name="twitter:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Prompt Caching ROI Guide: Structuring Prefixes for 50%\u201390% Input Savings", "description": "Exact math for prompt cache hit rates, TTL break-even thresholds, and prefix layout patterns across Anthropic, OpenAI, Google Gemini, and DeepSeek.", "dateModified": "2026-12-17T12:33:26Z", "datePublished": "2026-12-17T12:33:26Z", "image": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png", "mainEntityOfPage": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/04-prompt-caching-roi-guide.html", "author": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}, "publisher": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the #1 mistake that breaks LLM prompt caching?", "acceptedAnswer": {"@type": "Answer", "text": "Injecting dynamic timestamps, request UUIDs, or user-specific metadata at the very top of the system prompt. Any changing byte near index 0 invalidates the entire downstream prefix hash."}}, {"@type": "Question", "name": "How high does my cache hit rate need to be?", "acceptedAnswer": {"@type": "Answer", "text": "For OpenAI/DeepSeek automatic caching (zero write premium), any hit rate >0% saves money immediately. For explicit write-premium caches (1.25x write, 0.1x read), >=25% hit ratio yields net positive ROI."}}, {"@type": "Question", "name": "Should tool definitions go before or after RAG documents?", "acceptedAnswer": {"@type": "Answer", "text": "Place static tool schemas and global instructions first, semi-static domain docs second, and volatile user queries last."}}, {"@type": "Question", "name": "Can I model cache hit rates before deploying?", "acceptedAnswer": {"@type": "Answer", "text": "Yes\u2014drag the Prompt Cache Hit % slider in Tab 1 of our calculator to preview live savings across 400+ models."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">Δ$</span>
+        <span>AI FinOps Arbitrage Terminal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#calculator-workspace">Live Calculators</a>
+        <a href="../index.html#deploy-arbitrage">Cloud Providers</a>
+        <a href="../index.html#finops-guides">All 15 Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Terminal Home</a>
+      <span>/</span>
+      <a href="../index.html#finops-guides">FinOps Guides</a>
+      <span>/</span>
+      <span>Cost Optimization</span>
+    </nav>
+
+    <article class="article-shell">
+      <div class="eyebrow">Cost Optimization &bull; Up to 90% input token savings</div>
+      <h1>Prompt Caching ROI Guide: Structuring Prefixes for 50%–90% Input Savings</h1>
+      <div class="article-meta">
+        <span>Data Sync: 2026-12-17T12:33:26Z</span>
+        <span>6 min read</span>
+        <span>Sources: OpenRouter, RunPod, Vast.ai</span>
+      </div>
+
+      <p>Exact math for prompt cache hit rates, TTL break-even thresholds, and prefix layout patterns across Anthropic, OpenAI, Google Gemini, and DeepSeek.</p>
+
+      <section><h2>Live Cache-Read Discounts Across Major APIs</h2><p>When your application prepends a 4,000-token system prompt, tool schema, or RAG knowledge block to every user turn, repeating uncached prefixes wastes 40%–85% of input spend. Live provider cache-read rates:</p><div class="table-wrap"><table><thead><tr><th>Model</th><th class="num">Context</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th class="num">Cache Read / 1M</th><th class="num">Est. Monthly (1000K reqs)</th></tr></thead><tbody><tr><td><strong>Anthropic: Claude Sonnet 4.6</strong><br><span class="model-id">anthropic/claude-sonnet-4.6</span></td><td class="num">1M</td><td class="num">$3.00</td><td class="num">$15.00</td><td class="num">$0.30</td><td class="num"><strong>$9,330.00</strong></td></tr><tr><td><strong>Anthropic: Claude Haiku 4.5</strong><br><span class="model-id">anthropic/claude-haiku-4.5</span></td><td class="num">200K</td><td class="num">$1.00</td><td class="num">$5.00</td><td class="num">$0.10</td><td class="num"><strong>$3,110.00</strong></td></tr><tr><td><strong>OpenAI: GPT-4o (2024-11-20)</strong><br><span class="model-id">openai/gpt-4o-2024-11-20</span></td><td class="num">128K</td><td class="num">$2.50</td><td class="num">$10.00</td><td class="num">$1.25</td><td class="num"><strong>$8,875.00</strong></td></tr><tr><td><strong>Google: Gemini 2.5 Flash Lite</strong><br><span class="model-id">google/gemini-2.5-flash-lite</span></td><td class="num">1.05M</td><td class="num">$0.10</td><td class="num">$0.40</td><td class="num">$0.0100</td><td class="num"><strong>$271.00</strong></td></tr><tr><td><strong>DeepSeek: DeepSeek V3.1</strong><br><span class="model-id">deepseek/deepseek-chat-v3.1</span></td><td class="num">164K</td><td class="num">$0.25</td><td class="num">$0.95</td><td class="num">$0.13</td><td class="num"><strong>$878.00</strong></td></tr></tbody></table></div></section><section><h2>Cache Write Premium vs Hit-Rate Break-Even</h2><p>Some providers (like Anthropic) charge a 1.25x cache-write surcharge on the first cold miss before granting a 90% discount on subsequent reads within the 5-minute TTL. You come out ahead as soon as each cached prefix receives <strong>2 or more hits</strong> within its TTL window:</p><div class="formula-box">Net Cache Savings = HitRequests * PrefixTokens * (UncachedRate - CacheReadRate) - MissRequests * PrefixTokens * WritePremium</div></section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>What is the #1 mistake that breaks LLM prompt caching?</h3><p>Injecting dynamic timestamps, request UUIDs, or user-specific metadata at the very top of the system prompt. Any changing byte near index 0 invalidates the entire downstream prefix hash.</p></div><div class="faq-item"><h3>How high does my cache hit rate need to be?</h3><p>For OpenAI/DeepSeek automatic caching (zero write premium), any hit rate &gt;0% saves money immediately. For explicit write-premium caches (1.25x write, 0.1x read), &gt;=25% hit ratio yields net positive ROI.</p></div><div class="faq-item"><h3>Should tool definitions go before or after RAG documents?</h3><p>Place static tool schemas and global instructions first, semi-static domain docs second, and volatile user queries last.</p></div><div class="faq-item"><h3>Can I model cache hit rates before deploying?</h3><p>Yes—drag the Prompt Cache Hit % slider in Tab 1 of our calculator to preview live savings across 400+ models.</p></div>
+      </section>
+
+      <section class="callout" style="margin-top: 1.8rem;">
+        <strong>Run This Scenario Live:</strong> Plug your exact request volume, cache hit rate, and GPU node choice into the <a href="../index.html#calculator-workspace">Interactive Arbitrage Terminal</a> or deploy directly via <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">OpenRouter</a>, <a href="https://www.runpod.io/console/gpu-cloud" target="_blank" rel="noopener noreferrer">RunPod</a>, or <a href="https://cloud.vast.ai/" target="_blank" rel="noopener noreferrer">Vast.ai</a>. Also explore <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify Web Extraction Actors</a> and the <a href="https://khoaanh10.github.io/chrome-utility-extensions-suite/" target="_blank" rel="noopener noreferrer">Chrome Utility Extensions Suite</a>.
+      </section>
+
+      <section class="related-guides">
+        <h2 style="margin-top:0;">Continue Reading FinOps Playbooks</h2>
+        <div class="guides-grid">
+          <a class="guide-card" href="./05-self-hosted-llama-vs-api-breakeven.html"><span class="guide-cat">Build vs Buy</span><h3>Self-Hosted Llama vs Closed API Break-Even: Utilization &amp; Concurrency Math</h3><span class="guide-foot"><span>Exact M-token crossover math</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./06-runpod-vs-vastai-spot-gpu-guide.html"><span class="guide-cat">Cloud GPU Arbitrage</span><h3>RunPod vs Vast.ai Spot GPU Arbitrage: Reliability, Ingress &amp; Multi-GPU Pricing</h3><span class="guide-foot"><span>47 RunPod vs 64 Vast rigs</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./07-rag-embedding-reranking-cost-optimization.html"><span class="guide-cat">RAG FinOps</span><h3>RAG Embedding &amp; Reranking Cost Optimization: Shrinking Generation COGS</h3><span class="guide-foot"><span>Cut RAG context bloat by 65%</span><span>Read &rarr;</span></span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>AI FinOps Arbitrage Terminal</strong> &mdash; Live data updated daily.</div>
+      <div><a href="../index.html">Back to Interactive Calculator</a></div>
+    </div>
+  </footer>
+</body>
+</html>

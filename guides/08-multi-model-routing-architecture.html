@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Model Routing Architecture: Semantic Cascades Without Quality Loss | AI FinOps Arbitrage</title>
+  <meta name="description" content="Design deterministic task routers and semantic difficulty classifiers that shift 70%–85% of LLM traffic from $10+/1M flagships to sub-$0.50/1M models.">
+  <link rel="canonical" href="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/08-multi-model-routing-architecture.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Multi-Model Routing Architecture: Semantic Cascades Without Quality Loss">
+  <meta property="og:description" content="Design deterministic task routers and semantic difficulty classifiers that shift 70%–85% of LLM traffic from $10+/1M flagships to sub-$0.50/1M models.">
+  <meta property="og:url" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/08-multi-model-routing-architecture.html">
+  <meta property="og:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Multi-Model Routing Architecture: Semantic Cascades Without Quality Loss">
+  <meta name="twitter:description" content="Design deterministic task routers and semantic difficulty classifiers that shift 70%–85% of LLM traffic from $10+/1M flagships to sub-$0.50/1M models.">
+  <meta name="twitter:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Multi-Model Routing Architecture: Semantic Cascades Without Quality Loss", "description": "Design deterministic task routers and semantic difficulty classifiers that shift 70%\u201385% of LLM traffic from $10+/1M flagships to sub-$0.50/1M models.", "dateModified": "2026-12-17T12:33:26Z", "datePublished": "2026-12-17T12:33:26Z", "image": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png", "mainEntityOfPage": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/08-multi-model-routing-architecture.html", "author": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}, "publisher": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much money does multi-model routing save in practice?", "acceptedAnswer": {"@type": "Answer", "text": "Shifting 75% of easy/medium requests from Claude Sonnet or GPT-4o to Gemini Flash Lite or DeepSeek V3.1 routinely reduces blended AI spend by 65%\u201382%."}}, {"@type": "Question", "name": "Does adding a classifier LLM slow down responses?", "acceptedAnswer": {"@type": "Answer", "text": "Use deterministic heuristics (token length, endpoint type, tenant tier) or a <20ms local classifier rather than calling an external LLM router on every turn."}}, {"@type": "Question", "name": "How do I maintain consistent tone across routed models?", "acceptedAnswer": {"@type": "Answer", "text": "Standardize system instructions, enforce JSON output contracts, and run automated LLM-as-judge regression suites before promoting any cheaper tier."}}, {"@type": "Question", "name": "What is the easiest way to start routing?", "acceptedAnswer": {"@type": "Answer", "text": "Put all providers behind one unified OpenRouter or gateway endpoint so swapping model slugs is a single config change."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">Δ$</span>
+        <span>AI FinOps Arbitrage Terminal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#calculator-workspace">Live Calculators</a>
+        <a href="../index.html#deploy-arbitrage">Cloud Providers</a>
+        <a href="../index.html#finops-guides">All 15 Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Terminal Home</a>
+      <span>/</span>
+      <a href="../index.html#finops-guides">FinOps Guides</a>
+      <span>/</span>
+      <span>Architecture</span>
+    </nav>
+
+    <article class="article-shell">
+      <div class="eyebrow">Architecture &bull; Cascade 75% traffic to sub-$0.30/1M</div>
+      <h1>Multi-Model Routing Architecture: Semantic Cascades Without Quality Loss</h1>
+      <div class="article-meta">
+        <span>Data Sync: 2026-12-17T12:33:26Z</span>
+        <span>8 min read</span>
+        <span>Sources: OpenRouter, RunPod, Vast.ai</span>
+      </div>
+
+      <p>Design deterministic task routers and semantic difficulty classifiers that shift 70%–85% of LLM traffic from $10+/1M flagships to sub-$0.50/1M models.</p>
+
+      <section><h2>The Three-Tier AI Routing Matrix</h2><p>Sending 'classify this support ticket' and 'architect a distributed lock protocol' to the same frontier model guarantees terrible unit margins. Live blended pricing across a 3-tier router:</p><div class="table-wrap"><table><thead><tr><th>Model</th><th class="num">Context</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th class="num">Cache Read / 1M</th><th class="num">Est. Monthly (2000K reqs)</th></tr></thead><tbody><tr><td><strong>Mistral: Mistral Nemo</strong><br><span class="model-id">mistralai/mistral-nemo</span></td><td class="num">131K</td><td class="num">$0.0290</td><td class="num">$0.0300</td><td class="num">N/A</td><td class="num"><strong>$108.00</strong></td></tr><tr><td><strong>Google: Gemini 2.5 Flash Lite</strong><br><span class="model-id">google/gemini-2.5-flash-lite</span></td><td class="num">1.05M</td><td class="num">$0.10</td><td class="num">$0.40</td><td class="num">$0.0100</td><td class="num"><strong>$580.00</strong></td></tr><tr><td><strong>OpenAI: GPT-4.1 Nano</strong><br><span class="model-id">openai/gpt-4.1-nano</span></td><td class="num">1.05M</td><td class="num">$0.10</td><td class="num">$0.40</td><td class="num">$0.0300</td><td class="num"><strong>$580.00</strong></td></tr><tr><td><strong>DeepSeek: DeepSeek V3.1</strong><br><span class="model-id">deepseek/deepseek-chat-v3.1</span></td><td class="num">164K</td><td class="num">$0.25</td><td class="num">$0.95</td><td class="num">$0.13</td><td class="num"><strong>$1,415.00</strong></td></tr><tr><td><strong>Qwen2.5 72B Instruct</strong><br><span class="model-id">qwen/qwen-2.5-72b-instruct</span></td><td class="num">33K</td><td class="num">$0.36</td><td class="num">$0.40</td><td class="num">N/A</td><td class="num"><strong>$1,360.00</strong></td></tr><tr><td><strong>Anthropic: Claude Sonnet 4.6</strong><br><span class="model-id">anthropic/claude-sonnet-4.6</span></td><td class="num">1M</td><td class="num">$3.00</td><td class="num">$15.00</td><td class="num">$0.30</td><td class="num"><strong>$19,500.00</strong></td></tr></tbody></table></div></section><section><h2>Escalation Triggers That Protect UX</h2><ul><li><strong>Structural Validation Failure:</strong> Retry on Tier 2/3 whenever Pydantic/JSON schema parsing or tool-call typing fails.</li><li><strong>Logprob / Self-Consistency Gate:</strong> Escalate low-confidence classifications or ambiguous multi-file code edits.</li><li><strong>Explicit Complexity Heuristics:</strong> Prompts >25K tokens with >=3 tool steps route straight to Tier 3 frontier models.</li></ul></section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>How much money does multi-model routing save in practice?</h3><p>Shifting 75% of easy/medium requests from Claude Sonnet or GPT-4o to Gemini Flash Lite or DeepSeek V3.1 routinely reduces blended AI spend by 65%–82%.</p></div><div class="faq-item"><h3>Does adding a classifier LLM slow down responses?</h3><p>Use deterministic heuristics (token length, endpoint type, tenant tier) or a &lt;20ms local classifier rather than calling an external LLM router on every turn.</p></div><div class="faq-item"><h3>How do I maintain consistent tone across routed models?</h3><p>Standardize system instructions, enforce JSON output contracts, and run automated LLM-as-judge regression suites before promoting any cheaper tier.</p></div><div class="faq-item"><h3>What is the easiest way to start routing?</h3><p>Put all providers behind one unified OpenRouter or gateway endpoint so swapping model slugs is a single config change.</p></div>
+      </section>
+
+      <section class="callout" style="margin-top: 1.8rem;">
+        <strong>Run This Scenario Live:</strong> Plug your exact request volume, cache hit rate, and GPU node choice into the <a href="../index.html#calculator-workspace">Interactive Arbitrage Terminal</a> or deploy directly via <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">OpenRouter</a>, <a href="https://www.runpod.io/console/gpu-cloud" target="_blank" rel="noopener noreferrer">RunPod</a>, or <a href="https://cloud.vast.ai/" target="_blank" rel="noopener noreferrer">Vast.ai</a>. Also explore <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify Web Extraction Actors</a> and the <a href="https://khoaanh10.github.io/chrome-utility-extensions-suite/" target="_blank" rel="noopener noreferrer">Chrome Utility Extensions Suite</a>.
+      </section>
+
+      <section class="related-guides">
+        <h2 style="margin-top:0;">Continue Reading FinOps Playbooks</h2>
+        <div class="guides-grid">
+          <a class="guide-card" href="./09-coding-agent-token-budget-guide.html"><span class="guide-cat">Agent FinOps</span><h3>Coding Agent Token Budget Guide: Preventing Runaway Multi-Turn Context Growth</h3><span class="guide-foot"><span>Control 20-turn tool-loop sprawl</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./10-batch-api-50-percent-discount-playbook.html"><span class="guide-cat">Async Workflows</span><h3>Batch API 50% Discount Playbook: Async Pipelines That Cut Bills in Half</h3><span class="guide-foot"><span>6+ live :batch SKUs tracked</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./11-openrouter-vs-direct-provider-billing.html"><span class="guide-cat">Billing &amp; Procurement</span><h3>OpenRouter vs Direct Provider Billing: Routing Overhead vs Velocity</h3><span class="guide-foot"><span>Single ledger vs 6 API contracts</span><span>Read &rarr;</span></span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>AI FinOps Arbitrage Terminal</strong> &mdash; Live data updated daily.</div>
+      <div><a href="../index.html">Back to Interactive Calculator</a></div>
+    </div>
+  </footer>
+</body>
+</html>

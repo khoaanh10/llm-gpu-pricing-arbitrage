@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Hosted Llama vs Closed API Break-Even: Utilization &amp; Concurrency Math | AI FinOps Arbitrage</title>
+  <meta name="description" content="Learn why naive 100% GPU utilization assumptions fail and how to calculate the true monthly token crossover for self-hosted vLLM on RunPod or Vast.ai.">
+  <link rel="canonical" href="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/05-self-hosted-llama-vs-api-breakeven.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Self-Hosted Llama vs Closed API Break-Even: Utilization &amp; Concurrency Math">
+  <meta property="og:description" content="Learn why naive 100% GPU utilization assumptions fail and how to calculate the true monthly token crossover for self-hosted vLLM on RunPod or Vast.ai.">
+  <meta property="og:url" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/05-self-hosted-llama-vs-api-breakeven.html">
+  <meta property="og:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Self-Hosted Llama vs Closed API Break-Even: Utilization &amp; Concurrency Math">
+  <meta name="twitter:description" content="Learn why naive 100% GPU utilization assumptions fail and how to calculate the true monthly token crossover for self-hosted vLLM on RunPod or Vast.ai.">
+  <meta name="twitter:image" content="https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Self-Hosted Llama vs Closed API Break-Even: Utilization & Concurrency Math", "description": "Learn why naive 100% GPU utilization assumptions fail and how to calculate the true monthly token crossover for self-hosted vLLM on RunPod or Vast.ai.", "dateModified": "2026-12-17T12:33:26Z", "datePublished": "2026-12-17T12:33:26Z", "image": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/assets/hero.png", "mainEntityOfPage": "https://khoaanh10.github.io/llm-gpu-pricing-arbitrage/guides/05-self-hosted-llama-vs-api-breakeven.html", "author": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}, "publisher": {"@type": "Organization", "name": "AI FinOps Arbitrage Terminal"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why not self-host at 20M tokens/month?", "acceptedAnswer": {"@type": "Answer", "text": "At 20M tokens/month against a $0.43/1M API model, API billing is only ~$8.60/month\u2014far below a single $248\u2013$1,450/month dedicated GPU rental plus engineering maintenance."}}, {"@type": "Question", "name": "When does self-hosting Llama 3.3 70B beat managed APIs?", "acceptedAnswer": {"@type": "Answer", "text": "Typically above 500M\u20131.5B monthly tokens, or immediately when data residency, VPC isolation, LoRA multi-tenant adapters, or uncapped rate limits are mandatory."}}, {"@type": "Question", "name": "How do I fill overnight idle GPU capacity?", "acceptedAnswer": {"@type": "Answer", "text": "Schedule asynchronous summarization, synthetic eval generation, and document re-indexing queues during off-peak UTC hours so effective utilization climbs from 30% to 75%+."}}, {"@type": "Question", "name": "Can I simulate multi-node step scaling interactively?", "acceptedAnswer": {"@type": "Answer", "text": "Use Tab 3 (Self-Host vs API Break-Even Simulator) on the main terminal to test node counts, utilization %, and API presets."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">Δ$</span>
+        <span>AI FinOps Arbitrage Terminal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#calculator-workspace">Live Calculators</a>
+        <a href="../index.html#deploy-arbitrage">Cloud Providers</a>
+        <a href="../index.html#finops-guides">All 15 Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Terminal Home</a>
+      <span>/</span>
+      <a href="../index.html#finops-guides">FinOps Guides</a>
+      <span>/</span>
+      <span>Build vs Buy</span>
+    </nav>
+
+    <article class="article-shell">
+      <div class="eyebrow">Build vs Buy &bull; Exact M-token crossover math</div>
+      <h1>Self-Hosted Llama vs Closed API Break-Even: Utilization &amp; Concurrency Math</h1>
+      <div class="article-meta">
+        <span>Data Sync: 2026-12-17T12:33:26Z</span>
+        <span>9 min read</span>
+        <span>Sources: OpenRouter, RunPod, Vast.ai</span>
+      </div>
+
+      <p>Learn why naive 100% GPU utilization assumptions fail and how to calculate the true monthly token crossover for self-hosted vLLM on RunPod or Vast.ai.</p>
+
+      <section><h2>The Real Break-Even Equation (Including Idle Hours)</h2><p>Most teams calculate GPU break-even assuming 100% saturation around the clock. In real B2B SaaS products, traffic swings 4x–8x between peak business hours and overnight troughs, resulting in <strong>25%–40% average utilization</strong> unless you batch offline jobs overnight.</p><div class="formula-box">Break-Even Monthly Tokens (M) = (GPU_Hourly * GPUs * Hours + OpsOverhead) / Blended_API_Rate_Per_1M</div><p>Using live pricing for <strong>NVIDIA H100 PCIe</strong> ($1.99/hr, $1,453/mo 24/7 + $150 ops = $1,603/mo) vs <strong>OpenAI: GPT-4o (2024-11-20)</strong> (3:1 blended $$4.375/1M), break-even hits around <strong>366M tokens/month</strong>.</p></section><section><h2>Comparing Self-Host Candidates vs Managed Open-Weight APIs</h2><p>Before provisioning dedicated GPUs for Llama or Qwen, benchmark against managed open-weight endpoints first:</p><div class="table-wrap"><table><thead><tr><th>Model</th><th class="num">Context</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th class="num">Cache Read / 1M</th><th class="num">Est. Monthly (1000K reqs)</th></tr></thead><tbody><tr><td><strong>Meta: Llama 4 Scout</strong><br><span class="model-id">meta-llama/llama-4-scout</span></td><td class="num">1.31M</td><td class="num">$0.10</td><td class="num">$0.30</td><td class="num">N/A</td><td class="num"><strong>$350.00</strong></td></tr><tr><td><strong>Meta: Llama 3.3 70B Instruct</strong><br><span class="model-id">meta-llama/llama-3.3-70b-instruct</span></td><td class="num">131K</td><td class="num">$0.59</td><td class="num">$0.79</td><td class="num">$0.295</td><td class="num"><strong>$1,575.00</strong></td></tr><tr><td><strong>Qwen2.5 72B Instruct</strong><br><span class="model-id">qwen/qwen-2.5-72b-instruct</span></td><td class="num">33K</td><td class="num">$0.36</td><td class="num">$0.40</td><td class="num">N/A</td><td class="num"><strong>$920.00</strong></td></tr><tr><td><strong>DeepSeek: DeepSeek V3.1</strong><br><span class="model-id">deepseek/deepseek-chat-v3.1</span></td><td class="num">164K</td><td class="num">$0.25</td><td class="num">$0.95</td><td class="num">$0.13</td><td class="num"><strong>$975.00</strong></td></tr></tbody></table></div></section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><h3>Why not self-host at 20M tokens/month?</h3><p>At 20M tokens/month against a $0.43/1M API model, API billing is only ~$8.60/month—far below a single $248–$1,450/month dedicated GPU rental plus engineering maintenance.</p></div><div class="faq-item"><h3>When does self-hosting Llama 3.3 70B beat managed APIs?</h3><p>Typically above 500M–1.5B monthly tokens, or immediately when data residency, VPC isolation, LoRA multi-tenant adapters, or uncapped rate limits are mandatory.</p></div><div class="faq-item"><h3>How do I fill overnight idle GPU capacity?</h3><p>Schedule asynchronous summarization, synthetic eval generation, and document re-indexing queues during off-peak UTC hours so effective utilization climbs from 30% to 75%+.</p></div><div class="faq-item"><h3>Can I simulate multi-node step scaling interactively?</h3><p>Use Tab 3 (Self-Host vs API Break-Even Simulator) on the main terminal to test node counts, utilization %, and API presets.</p></div>
+      </section>
+
+      <section class="callout" style="margin-top: 1.8rem;">
+        <strong>Run This Scenario Live:</strong> Plug your exact request volume, cache hit rate, and GPU node choice into the <a href="../index.html#calculator-workspace">Interactive Arbitrage Terminal</a> or deploy directly via <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer">OpenRouter</a>, <a href="https://www.runpod.io/console/gpu-cloud" target="_blank" rel="noopener noreferrer">RunPod</a>, or <a href="https://cloud.vast.ai/" target="_blank" rel="noopener noreferrer">Vast.ai</a>. Also explore <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify Web Extraction Actors</a> and the <a href="https://khoaanh10.github.io/chrome-utility-extensions-suite/" target="_blank" rel="noopener noreferrer">Chrome Utility Extensions Suite</a>.
+      </section>
+
+      <section class="related-guides">
+        <h2 style="margin-top:0;">Continue Reading FinOps Playbooks</h2>
+        <div class="guides-grid">
+          <a class="guide-card" href="./06-runpod-vs-vastai-spot-gpu-guide.html"><span class="guide-cat">Cloud GPU Arbitrage</span><h3>RunPod vs Vast.ai Spot GPU Arbitrage: Reliability, Ingress &amp; Multi-GPU Pricing</h3><span class="guide-foot"><span>47 RunPod vs 64 Vast rigs</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./07-rag-embedding-reranking-cost-optimization.html"><span class="guide-cat">RAG FinOps</span><h3>RAG Embedding &amp; Reranking Cost Optimization: Shrinking Generation COGS</h3><span class="guide-foot"><span>Cut RAG context bloat by 65%</span><span>Read &rarr;</span></span></a><a class="guide-card" href="./08-multi-model-routing-architecture.html"><span class="guide-cat">Architecture</span><h3>Multi-Model Routing Architecture: Semantic Cascades Without Quality Loss</h3><span class="guide-foot"><span>Cascade 75% traffic to sub-$0.30/1M</span><span>Read &rarr;</span></span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>AI FinOps Arbitrage Terminal</strong> &mdash; Live data updated daily.</div>
+      <div><a href="../index.html">Back to Interactive Calculator</a></div>
+    </div>
+  </footer>
+</body>
+</html>
