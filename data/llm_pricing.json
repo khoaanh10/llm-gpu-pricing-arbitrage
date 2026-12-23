@@ -1,5 +1,5 @@
 {
-  "updatedAtUtc": "2026-12-22T08:51:54Z",
+  "updatedAtUtc": "2026-12-23T08:46:10Z",
   "sources": {
     "openrouter": "https://openrouter.ai/api/v1/models"
   },
@@ -7,9 +7,9 @@
   "summary": {
     "totalModels": 446,
     "freeModels": 12,
-    "paidModels": 343,
-    "providerCount": 57,
-    "medianInputPer1M": 0.417,
+    "paidModels": 340,
+    "providerCount": 56,
+    "medianInputPer1M": 0.426,
     "medianOutputPer1M": 1.6,
     "maxContextLength": 4194304,
     "cheapestPaidId": "mistralai/mistral-nemo",
@@ -59,6 +59,21 @@
     }
   },
   "models": [
+    {
+      "id": "particle-ai/particle-1:free",
+      "name": "Particle AI: Particle-1 (free)",
+      "provider": "particle-ai",
+      "isMajorProvider": false,
+      "contextLength": 1048576,
+      "modality": "text+image->text",
+      "isFree": true,
+      "isOpenWeight": false,
+      "isBatchVariant": false,
+      "inputPer1M": 0.0,
+      "outputPer1M": 0.0,
+      "cacheReadPer1M": null,
+      "blendedPer1M": 0.0
+    },
     {
       "id": "prime-intellect/intellect-4:free",
       "name": "Prime Intellect: INTELLECT-4 (free)",
@@ -225,21 +240,6 @@
       "blendedPer1M": 0.0
     },
     {
-      "id": "scaledown/toolcall-fast:free",
-      "name": "ScaleDown: Toolcall Fast (free)",
-      "provider": "scaledown",
-      "isMajorProvider": false,
-      "contextLength": 100000,
-      "modality": "text->text",
-      "isFree": true,
-      "isOpenWeight": false,
-      "isBatchVariant": false,
-      "inputPer1M": 0.0,
-      "outputPer1M": 0.0,
-      "cacheReadPer1M": null,
-      "blendedPer1M": 0.0
-    },
-    {
       "id": "mistralai/mistral-nemo",
       "name": "Mistral: Mistral Nemo",
       "provider": "mistralai",
@@ -283,21 +283,6 @@
       "outputPer1M": 0.0,
       "cacheReadPer1M": null,
       "blendedPer1M": 0.03
-    },
-    {
-      "id": "inclusionai/ling-3.0-flash",
-      "name": "inclusionAI: Ling 3.0 Flash",
-      "provider": "inclusionai",
-      "isMajorProvider": false,
-      "contextLength": 262144,
-      "modality": "text->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.021,
-      "outputPer1M": 0.063,
-      "cacheReadPer1M": 0.0042,
-      "blendedPer1M": 0.0315
     },
     {
       "id": "z-ai/glm-5.3-flash:batch",
@@ -345,21 +330,6 @@
       "blendedPer1M": 0.0425
     },
     {
-      "id": "thinkingmachines/inkling-2-mini",
-      "name": "Thinking Machines: Inkling 2 Mini",
-      "provider": "thinkingmachines",
-      "isMajorProvider": false,
-      "contextLength": 1048576,
-      "modality": "text+image->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.02475,
-      "outputPer1M": 0.099,
-      "cacheReadPer1M": 0.01176,
-      "blendedPer1M": 0.043313
-    },
-    {
       "id": "nvidia/nemotron-3.5-lightning",
       "name": "NVIDIA: Nemotron 3.5 Lightning",
       "provider": "nvidia",
@@ -388,6 +358,21 @@
       "outputPer1M": 0.112,
       "cacheReadPer1M": null,
       "blendedPer1M": 0.046
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+      "provider": "deepseek",
+      "isMajorProvider": true,
+      "contextLength": 1048576,
+      "modality": "text+image->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.019,
+      "outputPer1M": 0.13,
+      "cacheReadPer1M": 0.0006,
+      "blendedPer1M": 0.04675
     },
     {
       "id": "qwen/qwen4-35b-a3b",
@@ -508,6 +493,21 @@
       "outputPer1M": 0.08,
       "cacheReadPer1M": null,
       "blendedPer1M": 0.0575
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
+      "provider": "deepseek",
+      "isMajorProvider": true,
+      "contextLength": 1048576,
+      "modality": "text+image->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": true,
+      "inputPer1M": 0.035,
+      "outputPer1M": 0.133,
+      "cacheReadPer1M": 0.001,
+      "blendedPer1M": 0.0595
     },
     {
       "id": "inference-net/schematron-v2-turbo",
@@ -688,21 +688,6 @@
       "outputPer1M": 0.177,
       "cacheReadPer1M": null,
       "blendedPer1M": 0.07725
-    },
-    {
-      "id": "deepseek/deepseek-v4.1-flash-1214:batch",
-      "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
-      "provider": "deepseek",
-      "isMajorProvider": true,
-      "contextLength": 1048576,
-      "modality": "text+image->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": true,
-      "inputPer1M": 0.045,
-      "outputPer1M": 0.194,
-      "cacheReadPer1M": 0.002,
-      "blendedPer1M": 0.08225
     },
     {
       "id": "ibm-granite/granite-4.2-8b",
@@ -915,6 +900,21 @@
       "blendedPer1M": 0.1
     },
     {
+      "id": "thinkingmachines/inkling-2-mini",
+      "name": "Thinking Machines: Inkling 2 Mini",
+      "provider": "thinkingmachines",
+      "isMajorProvider": false,
+      "contextLength": 1048576,
+      "modality": "text+image->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.06,
+      "outputPer1M": 0.24,
+      "cacheReadPer1M": 0.012,
+      "blendedPer1M": 0.105
+    },
+    {
       "id": "amazon/nova-lite-v1",
       "name": "Amazon: Nova Lite 1.0",
       "provider": "amazon",
@@ -927,21 +927,6 @@
       "inputPer1M": 0.06,
       "outputPer1M": 0.24,
       "cacheReadPer1M": null,
-      "blendedPer1M": 0.105
-    },
-    {
-      "id": "nvidia/nemotron-3-nano-30b-a3b",
-      "name": "NVIDIA: Nemotron 3 Nano 30B A3B",
-      "provider": "nvidia",
-      "isMajorProvider": false,
-      "contextLength": 262144,
-      "modality": "text->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.06,
-      "outputPer1M": 0.24,
-      "cacheReadPer1M": 0.012,
       "blendedPer1M": 0.105
     },
     {
@@ -1048,6 +1033,21 @@
       "outputPer1M": 0.26,
       "cacheReadPer1M": null,
       "blendedPer1M": 0.11375
+    },
+    {
+      "id": "z-ai/glm-5.3-flash",
+      "name": "Z.ai: GLM 5.3 Flash",
+      "provider": "z-ai",
+      "isMajorProvider": false,
+      "contextLength": 1048576,
+      "modality": "text+image+video->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.075,
+      "outputPer1M": 0.25,
+      "cacheReadPer1M": 0.015,
+      "blendedPer1M": 0.11875
     },
     {
       "id": "meta-llama/llama-3.2-3b-instruct",
@@ -1228,21 +1228,6 @@
       "outputPer1M": 0.35,
       "cacheReadPer1M": 0.002,
       "blendedPer1M": 0.14
-    },
-    {
-      "id": "deepseek/deepseek-v4.1-flash-1214",
-      "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-      "provider": "deepseek",
-      "isMajorProvider": true,
-      "contextLength": 1048576,
-      "modality": "text+image->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.034,
-      "outputPer1M": 0.46,
-      "cacheReadPer1M": 0.009,
-      "blendedPer1M": 0.1405
     },
     {
       "id": "z-ai/glm-4.7-flash",
@@ -1815,36 +1800,6 @@
       "blendedPer1M": 0.23125
     },
     {
-      "id": "z-ai/glm-5.3-flash",
-      "name": "Z.ai: GLM 5.3 Flash",
-      "provider": "z-ai",
-      "isMajorProvider": false,
-      "contextLength": 1048576,
-      "modality": "text+image+video->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.11,
-      "outputPer1M": 0.6,
-      "cacheReadPer1M": 0.02,
-      "blendedPer1M": 0.2325
-    },
-    {
-      "id": "qwen/qwen3.5-35b-a3b",
-      "name": "Qwen: Qwen3.5-35B-A3B",
-      "provider": "qwen",
-      "isMajorProvider": true,
-      "contextLength": 262144,
-      "modality": "text+image+video->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.065,
-      "outputPer1M": 0.75,
-      "cacheReadPer1M": 0.0325,
-      "blendedPer1M": 0.23625
-    },
-    {
       "id": "thinkingmachines/inkling-2-small",
       "name": "Thinking Machines: Inkling 2 Small",
       "provider": "thinkingmachines",
@@ -2145,6 +2100,21 @@
       "blendedPer1M": 0.3234
     },
     {
+      "id": "qwen/qwen3-next-80b-a3b-instruct",
+      "name": "Qwen: Qwen3 Next 80B A3B Instruct",
+      "provider": "qwen",
+      "isMajorProvider": true,
+      "contextLength": 262144,
+      "modality": "text->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.09,
+      "outputPer1M": 1.1,
+      "cacheReadPer1M": null,
+      "blendedPer1M": 0.3425
+    },
+    {
       "id": "qwen/qwen3.8-27b:tee",
       "name": "Qwen: Qwen3.8 27B (TEE)",
       "provider": "qwen",
@@ -2172,21 +2142,6 @@
       "inputPer1M": 0.2,
       "outputPer1M": 0.8,
       "cacheReadPer1M": null,
-      "blendedPer1M": 0.35
-    },
-    {
-      "id": "qwen/qwen3-next-80b-a3b-instruct",
-      "name": "Qwen: Qwen3 Next 80B A3B Instruct",
-      "provider": "qwen",
-      "isMajorProvider": true,
-      "contextLength": 262144,
-      "modality": "text->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.1,
-      "outputPer1M": 1.1,
-      "cacheReadPer1M": 0.07,
       "blendedPer1M": 0.35
     },
     {
@@ -2218,6 +2173,21 @@
       "outputPer1M": 0.5,
       "cacheReadPer1M": 0.15,
       "blendedPer1M": 0.35
+    },
+    {
+      "id": "qwen/qwen3.5-35b-a3b",
+      "name": "Qwen: Qwen3.5-35B-A3B",
+      "provider": "qwen",
+      "isMajorProvider": true,
+      "contextLength": 262144,
+      "modality": "text+image+video->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.15,
+      "outputPer1M": 1.0,
+      "cacheReadPer1M": 0.05,
+      "blendedPer1M": 0.3625
     },
     {
       "id": "qwen/qwen-2.5-72b-instruct",
@@ -3165,6 +3135,21 @@
       "blendedPer1M": 0.675
     },
     {
+      "id": "amazon/ergo-1.0:batch",
+      "name": "Amazon Ergo (batch)",
+      "provider": "amazon",
+      "isMajorProvider": false,
+      "contextLength": 1048576,
+      "modality": "text->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": true,
+      "inputPer1M": 0.448,
+      "outputPer1M": 1.357,
+      "cacheReadPer1M": 0.015,
+      "blendedPer1M": 0.67525
+    },
+    {
       "id": "openai/gpt-5-mini",
       "name": "OpenAI: GPT-5 Mini",
       "provider": "openai",
@@ -3238,21 +3223,6 @@
       "outputPer1M": 2.08,
       "cacheReadPer1M": null,
       "blendedPer1M": 0.715
-    },
-    {
-      "id": "amazon/ergo-1.0:batch",
-      "name": "Amazon Ergo (batch)",
-      "provider": "amazon",
-      "isMajorProvider": false,
-      "contextLength": 1048576,
-      "modality": "text->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": true,
-      "inputPer1M": 0.475,
-      "outputPer1M": 1.437,
-      "cacheReadPer1M": 0.015,
-      "blendedPer1M": 0.7155
     },
     {
       "id": "meta-llama/llama-3.1-70b-instruct",
@@ -4170,18 +4140,18 @@
       "blendedPer1M": 1.5
     },
     {
-      "id": "nousresearch/hermes-4-405b",
-      "name": "Nous: Hermes 4 405B",
-      "provider": "nousresearch",
-      "isMajorProvider": false,
+      "id": "google/gemini-nano-banana-3:batch",
+      "name": "Google: Nano Banana 3 (batch)",
+      "provider": "google",
+      "isMajorProvider": true,
       "contextLength": 131072,
-      "modality": "text->text",
+      "modality": "text+image->text+image",
       "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 1.0,
-      "outputPer1M": 3.0,
-      "cacheReadPer1M": 0.2,
+      "isOpenWeight": false,
+      "isBatchVariant": true,
+      "inputPer1M": 0.75,
+      "outputPer1M": 3.75,
+      "cacheReadPer1M": 0.075,
       "blendedPer1M": 1.5
     },
     {
@@ -4620,6 +4590,21 @@
       "blendedPer1M": 2.0
     },
     {
+      "id": "anthropic/claude-sonnet-5.6:batch",
+      "name": "Anthropic: Claude Sonnet 5.6 (batch)",
+      "provider": "anthropic",
+      "isMajorProvider": true,
+      "contextLength": 1000000,
+      "modality": "text+image+file->text",
+      "isFree": false,
+      "isOpenWeight": false,
+      "isBatchVariant": true,
+      "inputPer1M": 1.0,
+      "outputPer1M": 5.0,
+      "cacheReadPer1M": 0.05,
+      "blendedPer1M": 2.0
+    },
+    {
       "id": "anthropic/claude-sonnet-5:batch",
       "name": "Anthropic: Claude Sonnet 5 (batch)",
       "provider": "anthropic",
@@ -4725,6 +4710,21 @@
       "blendedPer1M": 2.2125
     },
     {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "name": "MoonshotAI: Kimi K3.1 Pro",
+      "provider": "moonshotai",
+      "isMajorProvider": false,
+      "contextLength": 1048576,
+      "modality": "text+image+video->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.3,
+      "outputPer1M": 8.0,
+      "cacheReadPer1M": 0.15,
+      "blendedPer1M": 2.225
+    },
+    {
       "id": "openai/gpt-5.6-terra-pro:batch",
       "name": "OpenAI: GPT-5.6 Terra Pro (batch)",
       "provider": "openai",
@@ -4813,21 +4813,6 @@
       "outputPer1M": 7.0,
       "cacheReadPer1M": 0.0875,
       "blendedPer1M": 2.40625
-    },
-    {
-      "id": "moonshotai/kimi-k3.1-pro",
-      "name": "MoonshotAI: Kimi K3.1 Pro",
-      "provider": "moonshotai",
-      "isMajorProvider": false,
-      "contextLength": 1048576,
-      "modality": "text+image+video->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.2298,
-      "outputPer1M": 8.991,
-      "cacheReadPer1M": 0.17205,
-      "blendedPer1M": 2.4201
     },
     {
       "id": "z-ai/glm-5.3-prime",
@@ -5432,6 +5417,21 @@
     {
       "id": "anthropic/claude-opus-5.5:batch",
       "name": "Anthropic: Claude Opus 5.5 (batch)",
+      "provider": "anthropic",
+      "isMajorProvider": true,
+      "contextLength": 1000000,
+      "modality": "text+image+file->text",
+      "isFree": false,
+      "isOpenWeight": false,
+      "isBatchVariant": true,
+      "inputPer1M": 2.0,
+      "outputPer1M": 10.0,
+      "cacheReadPer1M": 0.1,
+      "blendedPer1M": 4.0
+    },
+    {
+      "id": "anthropic/claude-opus-5.6:batch",
+      "name": "Anthropic: Claude Opus 5.6 (batch)",
       "provider": "anthropic",
       "isMajorProvider": true,
       "contextLength": 1000000,
@@ -6360,21 +6360,6 @@
       "blendedPer1M": 11.25
     },
     {
-      "id": "openai/gpt-5.6-sol",
-      "name": "OpenAI: GPT-5.6 Sol",
-      "provider": "openai",
-      "isMajorProvider": true,
-      "contextLength": 1050000,
-      "modality": "text+image+file->text",
-      "isFree": false,
-      "isOpenWeight": false,
-      "isBatchVariant": false,
-      "inputPer1M": 5.0,
-      "outputPer1M": 30.0,
-      "cacheReadPer1M": 0.5,
-      "blendedPer1M": 11.25
-    },
-    {
       "id": "openai/gpt-5.6-sol-pro",
       "name": "OpenAI: GPT-5.6 Sol Pro",
       "provider": "openai",
@@ -6433,6 +6418,21 @@
       "outputPer1M": 30.0,
       "cacheReadPer1M": 0.5,
       "blendedPer1M": 11.25
+    },
+    {
+      "id": "openai/gpt-5.6-sol",
+      "name": "OpenAI: GPT-5.6 Sol",
+      "provider": "openai",
+      "isMajorProvider": true,
+      "contextLength": 1050000,
+      "modality": "text+image+file->text",
+      "isFree": false,
+      "isOpenWeight": false,
+      "isBatchVariant": false,
+      "inputPer1M": 5.5,
+      "outputPer1M": 33.0,
+      "cacheReadPer1M": 0.55,
+      "blendedPer1M": 12.375
     },
     {
       "id": "anthropic/claude-opus-4.1:batch",
