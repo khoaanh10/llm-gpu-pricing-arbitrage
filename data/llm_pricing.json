@@ -1,13 +1,13 @@
 {
-  "updatedAtUtc": "2026-12-25T08:59:24Z",
+  "updatedAtUtc": "2026-12-26T08:38:13Z",
   "sources": {
     "openrouter": "https://openrouter.ai/api/v1/models"
   },
-  "count": 447,
+  "count": 449,
   "summary": {
-    "totalModels": 447,
+    "totalModels": 449,
     "freeModels": 12,
-    "paidModels": 341,
+    "paidModels": 343,
     "providerCount": 56,
     "medianInputPer1M": 0.4,
     "medianOutputPer1M": 1.6,
@@ -330,6 +330,21 @@
       "blendedPer1M": 0.03425
     },
     {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+      "provider": "deepseek",
+      "isMajorProvider": true,
+      "contextLength": 1048576,
+      "modality": "text+image->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.02,
+      "outputPer1M": 0.1,
+      "cacheReadPer1M": 0.018,
+      "blendedPer1M": 0.04
+    },
+    {
       "id": "sao10k/l3-lunaris-8b",
       "name": "Sao10K: Llama 3 8B Lunaris",
       "provider": "sao10k",
@@ -480,6 +495,21 @@
       "blendedPer1M": 0.0562
     },
     {
+      "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
+      "provider": "deepseek",
+      "isMajorProvider": true,
+      "contextLength": 1048576,
+      "modality": "text+image->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": true,
+      "inputPer1M": 0.026,
+      "outputPer1M": 0.151,
+      "cacheReadPer1M": 0.001,
+      "blendedPer1M": 0.05725
+    },
+    {
       "id": "mistralai/mistral-small-24b-instruct-2501",
       "name": "Mistral: Mistral Small 3",
       "provider": "mistralai",
@@ -493,21 +523,6 @@
       "outputPer1M": 0.08,
       "cacheReadPer1M": null,
       "blendedPer1M": 0.0575
-    },
-    {
-      "id": "deepseek/deepseek-v4.1-flash-1214:batch",
-      "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
-      "provider": "deepseek",
-      "isMajorProvider": true,
-      "contextLength": 1048576,
-      "modality": "text+image->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": true,
-      "inputPer1M": 0.027,
-      "outputPer1M": 0.159,
-      "cacheReadPer1M": 0.001,
-      "blendedPer1M": 0.06
     },
     {
       "id": "inference-net/schematron-v2-turbo",
@@ -583,21 +598,6 @@
       "outputPer1M": 0.12,
       "cacheReadPer1M": 0.005,
       "blendedPer1M": 0.0615
-    },
-    {
-      "id": "deepseek/deepseek-v4.1-flash-1214",
-      "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-      "provider": "deepseek",
-      "isMajorProvider": true,
-      "contextLength": 1048576,
-      "modality": "text+image->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.013,
-      "outputPer1M": 0.21,
-      "cacheReadPer1M": 0.006,
-      "blendedPer1M": 0.06225
     },
     {
       "id": "google/gemma-3-4b-it",
@@ -760,9 +760,9 @@
       "isOpenWeight": true,
       "isBatchVariant": false,
       "inputPer1M": 0.069,
-      "outputPer1M": 0.115,
+      "outputPer1M": 0.116,
       "cacheReadPer1M": 0.034,
-      "blendedPer1M": 0.0805
+      "blendedPer1M": 0.08075
     },
     {
       "id": "ibm-granite/granite-4.2-8b",
@@ -778,6 +778,21 @@
       "outputPer1M": 0.15,
       "cacheReadPer1M": 0.015,
       "blendedPer1M": 0.0825
+    },
+    {
+      "id": "google/gemma-4-26b-a4b-it",
+      "name": "Google: Gemma 4 26B A4B",
+      "provider": "google",
+      "isMajorProvider": true,
+      "contextLength": 262144,
+      "modality": "text+image+video->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.05625,
+      "outputPer1M": 0.16875,
+      "cacheReadPer1M": 0.028125,
+      "blendedPer1M": 0.084375
     },
     {
       "id": "microsoft/phi-4",
@@ -868,6 +883,36 @@
       "outputPer1M": 0.23,
       "cacheReadPer1M": 0.05,
       "blendedPer1M": 0.095
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+      "provider": "deepseek",
+      "isMajorProvider": true,
+      "contextLength": 1048576,
+      "modality": "text+image->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.045,
+      "outputPer1M": 0.25,
+      "cacheReadPer1M": 0.0025,
+      "blendedPer1M": 0.09625
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "name": "DeepSeek: DeepSeek V4.1 Flash",
+      "provider": "deepseek",
+      "isMajorProvider": true,
+      "contextLength": 1048576,
+      "modality": "text+image->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.05,
+      "outputPer1M": 0.24,
+      "cacheReadPer1M": 0.018,
+      "blendedPer1M": 0.0975
     },
     {
       "id": "subquadratic/subq-savant-1.5",
@@ -1062,21 +1107,6 @@
       "inputPer1M": 0.075,
       "outputPer1M": 0.225,
       "cacheReadPer1M": 0.015,
-      "blendedPer1M": 0.1125
-    },
-    {
-      "id": "google/gemma-4-26b-a4b-it",
-      "name": "Google: Gemma 4 26B A4B",
-      "provider": "google",
-      "isMajorProvider": true,
-      "contextLength": 262144,
-      "modality": "text+image+video->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.075,
-      "outputPer1M": 0.225,
-      "cacheReadPer1M": 0.0375,
       "blendedPer1M": 0.1125
     },
     {
@@ -1303,21 +1333,6 @@
       "outputPer1M": 0.296,
       "cacheReadPer1M": 0.05664,
       "blendedPer1M": 0.146
-    },
-    {
-      "id": "deepseek/deepseek-v4.1-flash-1017",
-      "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
-      "provider": "deepseek",
-      "isMajorProvider": true,
-      "contextLength": 1048576,
-      "modality": "text+image->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.098,
-      "outputPer1M": 0.294,
-      "cacheReadPer1M": 0.0029,
-      "blendedPer1M": 0.147
     },
     {
       "id": "meta-llama/llama-4-scout",
@@ -1860,27 +1875,27 @@
       "blendedPer1M": 0.2375
     },
     {
-      "id": "deepseek/deepseek-v4.1-flash",
-      "name": "DeepSeek: DeepSeek V4.1 Flash",
-      "provider": "deepseek",
-      "isMajorProvider": true,
-      "contextLength": 1048576,
-      "modality": "text+image->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.13,
-      "outputPer1M": 0.59,
-      "cacheReadPer1M": 0.002,
-      "blendedPer1M": 0.245
-    },
-    {
       "id": "minimax/minimax-m3.1-flash",
       "name": "MiniMax: MiniMax M3.1 Flash",
       "provider": "minimax",
       "isMajorProvider": false,
       "contextLength": 1048576,
       "modality": "text+image+video->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.15,
+      "outputPer1M": 0.6,
+      "cacheReadPer1M": 0.015,
+      "blendedPer1M": 0.2625
+    },
+    {
+      "id": "tencent/hy4.1-flash:tee",
+      "name": "Tencent: Hy4.1 flash (TEE)",
+      "provider": "tencent",
+      "isMajorProvider": false,
+      "contextLength": 1048576,
+      "modality": "text+image->text",
       "isFree": false,
       "isOpenWeight": true,
       "isBatchVariant": false,
@@ -2381,7 +2396,7 @@
       "isBatchVariant": false,
       "inputPer1M": 0.1875,
       "outputPer1M": 1.125,
-      "cacheReadPer1M": null,
+      "cacheReadPer1M": 0.01875,
       "blendedPer1M": 0.421875
     },
     {
@@ -2757,6 +2772,21 @@
       "inputPer1M": 0.3,
       "outputPer1M": 1.2,
       "cacheReadPer1M": 0.06,
+      "blendedPer1M": 0.525
+    },
+    {
+      "id": "moonshotai/kimi-k3.2-flash",
+      "name": "MoonshotAI: Kimi K3.2 Flash",
+      "provider": "moonshotai",
+      "isMajorProvider": false,
+      "contextLength": 1048576,
+      "modality": "text+image+video->text",
+      "isFree": false,
+      "isOpenWeight": false,
+      "isBatchVariant": false,
+      "inputPer1M": 0.3,
+      "outputPer1M": 1.2,
+      "cacheReadPer1M": 0.006,
       "blendedPer1M": 0.525
     },
     {
@@ -3146,7 +3176,7 @@
       "isBatchVariant": false,
       "inputPer1M": 0.3,
       "outputPer1M": 1.8,
-      "cacheReadPer1M": null,
+      "cacheReadPer1M": 0.03,
       "blendedPer1M": 0.675
     },
     {
@@ -3266,7 +3296,7 @@
       "isBatchVariant": false,
       "inputPer1M": 0.325,
       "outputPer1M": 1.95,
-      "cacheReadPer1M": null,
+      "cacheReadPer1M": 0.0325,
       "blendedPer1M": 0.73125
     },
     {
@@ -3795,21 +3825,6 @@
       "blendedPer1M": 1.07
     },
     {
-      "id": "qwen/qwen3.5-397b-a17b",
-      "name": "Qwen: Qwen3.5 397B A17B",
-      "provider": "qwen",
-      "isMajorProvider": true,
-      "contextLength": 262144,
-      "modality": "text+image+video->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.45,
-      "outputPer1M": 3.0,
-      "cacheReadPer1M": 0.22,
-      "blendedPer1M": 1.0875
-    },
-    {
       "id": "google/gemini-3-flash-preview",
       "name": "Google: Gemini 3 Flash Preview",
       "provider": "google",
@@ -3928,6 +3943,21 @@
       "outputPer1M": 2.0,
       "cacheReadPer1M": 0.16,
       "blendedPer1M": 1.25
+    },
+    {
+      "id": "qwen/qwen3.5-397b-a17b",
+      "name": "Qwen: Qwen3.5 397B A17B",
+      "provider": "qwen",
+      "isMajorProvider": true,
+      "contextLength": 262144,
+      "modality": "text+image+video->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.5,
+      "outputPer1M": 3.6,
+      "cacheReadPer1M": 0.3,
+      "blendedPer1M": 1.275
     },
     {
       "id": "amazon/ergo-1.0:tee",
