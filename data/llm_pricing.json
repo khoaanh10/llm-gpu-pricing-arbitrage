@@ -1,20 +1,20 @@
 {
-  "updatedAtUtc": "2027-01-01T09:45:22Z",
+  "updatedAtUtc": "2027-01-02T09:07:23Z",
   "sources": {
     "openrouter": "https://openrouter.ai/api/v1/models"
   },
-  "count": 448,
+  "count": 450,
   "summary": {
-    "totalModels": 448,
+    "totalModels": 450,
     "freeModels": 12,
-    "paidModels": 344,
-    "providerCount": 55,
+    "paidModels": 346,
+    "providerCount": 56,
     "medianInputPer1M": 0.365,
     "medianOutputPer1M": 1.557,
     "maxContextLength": 4194304,
-    "cheapestPaidId": "meta-llama/llama-3.1-8b-instruct",
-    "cheapestPaidName": "Meta: Llama 3.1 8B Instruct",
-    "cheapestPaidBlendedPer1M": 0.025,
+    "cheapestPaidId": "mistralai/mistral-nemo",
+    "cheapestPaidName": "Mistral: Mistral Nemo",
+    "cheapestPaidBlendedPer1M": 0.02925,
     "benchmarks": {
       "gpt4o": {
         "id": "openai/gpt-4o-2024-11-20",
@@ -240,21 +240,6 @@
       "blendedPer1M": 0.0
     },
     {
-      "id": "meta-llama/llama-3.1-8b-instruct",
-      "name": "Meta: Llama 3.1 8B Instruct",
-      "provider": "meta-llama",
-      "isMajorProvider": true,
-      "contextLength": 131072,
-      "modality": "text->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.02,
-      "outputPer1M": 0.04,
-      "cacheReadPer1M": null,
-      "blendedPer1M": 0.025
-    },
-    {
       "id": "mistralai/mistral-nemo",
       "name": "Mistral: Mistral Nemo",
       "provider": "mistralai",
@@ -450,6 +435,21 @@
       "blendedPer1M": 0.05325
     },
     {
+      "id": "google/gemma-4-26b-a4b-it",
+      "name": "Google: Gemma 4 26B A4B",
+      "provider": "google",
+      "isMajorProvider": true,
+      "contextLength": 262144,
+      "modality": "text+image+video->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.032878,
+      "outputPer1M": 0.120553,
+      "cacheReadPer1M": 0.009225,
+      "blendedPer1M": 0.054797
+    },
+    {
       "id": "qwen/qwen3.7-flash",
       "name": "Qwen: Qwen3.7 Flash",
       "provider": "qwen",
@@ -493,6 +493,21 @@
       "outputPer1M": 0.136,
       "cacheReadPer1M": 0.0148,
       "blendedPer1M": 0.0562
+    },
+    {
+      "id": "meta-llama/llama-3.1-8b-instruct",
+      "name": "Meta: Llama 3.1 8B Instruct",
+      "provider": "meta-llama",
+      "isMajorProvider": true,
+      "contextLength": 131072,
+      "modality": "text->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.05,
+      "outputPer1M": 0.08,
+      "cacheReadPer1M": 0.025,
+      "blendedPer1M": 0.0575
     },
     {
       "id": "mistralai/mistral-small-24b-instruct-2501",
@@ -553,21 +568,6 @@
       "outputPer1M": 0.1405,
       "cacheReadPer1M": 0.0015,
       "blendedPer1M": 0.061375
-    },
-    {
-      "id": "mistralai/mistral-5-nano",
-      "name": "Mistral: Mistral 5 Nano",
-      "provider": "mistralai",
-      "isMajorProvider": true,
-      "contextLength": 1048576,
-      "modality": "text+image->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.042,
-      "outputPer1M": 0.12,
-      "cacheReadPer1M": 0.005,
-      "blendedPer1M": 0.0615
     },
     {
       "id": "deepseek/deepseek-v4.1-flash-1017:batch",
@@ -780,6 +780,21 @@
       "blendedPer1M": 0.0875
     },
     {
+      "id": "upstage/solar-mini4",
+      "name": "Upstage: Solar Mini 4",
+      "provider": "upstage",
+      "isMajorProvider": false,
+      "contextLength": 524288,
+      "modality": "text->text",
+      "isFree": false,
+      "isOpenWeight": false,
+      "isBatchVariant": false,
+      "inputPer1M": 0.05,
+      "outputPer1M": 0.2,
+      "cacheReadPer1M": 0.005,
+      "blendedPer1M": 0.0875
+    },
+    {
       "id": "gryphe/mythomax-l2-13b",
       "name": "MythoMax 13B",
       "provider": "gryphe",
@@ -793,21 +808,6 @@
       "outputPer1M": 0.11,
       "cacheReadPer1M": null,
       "blendedPer1M": 0.0875
-    },
-    {
-      "id": "google/gemma-4-26b-a4b-it",
-      "name": "Google: Gemma 4 26B A4B",
-      "provider": "google",
-      "isMajorProvider": true,
-      "contextLength": 262144,
-      "modality": "text+image+video->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.0455,
-      "outputPer1M": 0.221,
-      "cacheReadPer1M": 0.02275,
-      "blendedPer1M": 0.089375
     },
     {
       "id": "deepseek/deepseek-v4-flash-0731",
@@ -1110,23 +1110,8 @@
       "blendedPer1M": 0.12
     },
     {
-      "id": "qwen/qwen3-coder-30b-a3b-instruct",
-      "name": "Qwen: Qwen3 Coder 30B A3B Instruct",
-      "provider": "qwen",
-      "isMajorProvider": true,
-      "contextLength": 262144,
-      "modality": "text->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 0.07,
-      "outputPer1M": 0.28,
-      "cacheReadPer1M": null,
-      "blendedPer1M": 0.1225
-    },
-    {
-      "id": "mistralai/mistral-5-flash",
-      "name": "Mistral: Mistral 5 Flash",
+      "id": "mistralai/mistral-5-nano",
+      "name": "Mistral: Mistral 5 Nano",
       "provider": "mistralai",
       "isMajorProvider": true,
       "contextLength": 1048576,
@@ -1860,6 +1845,21 @@
       "blendedPer1M": 0.245
     },
     {
+      "id": "mistralai/mistral-5-flash",
+      "name": "Mistral: Mistral 5 Flash",
+      "provider": "mistralai",
+      "isMajorProvider": true,
+      "contextLength": 1048576,
+      "modality": "text+image->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.168,
+      "outputPer1M": 0.48,
+      "cacheReadPer1M": 0.02,
+      "blendedPer1M": 0.246
+    },
+    {
       "id": "deepseek/deepseek-v4.1-flash-1214",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
       "provider": "deepseek",
@@ -1917,6 +1917,21 @@
       "inputPer1M": 0.15,
       "outputPer1M": 0.6,
       "cacheReadPer1M": 0.015,
+      "blendedPer1M": 0.2625
+    },
+    {
+      "id": "qwen/qwen3-coder-30b-a3b-instruct",
+      "name": "Qwen: Qwen3 Coder 30B A3B Instruct",
+      "provider": "qwen",
+      "isMajorProvider": true,
+      "contextLength": 262144,
+      "modality": "text->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.15,
+      "outputPer1M": 0.6,
+      "cacheReadPer1M": null,
       "blendedPer1M": 0.2625
     },
     {
@@ -3386,7 +3401,7 @@
       "isBatchVariant": false,
       "inputPer1M": 0.5,
       "outputPer1M": 1.5,
-      "cacheReadPer1M": null,
+      "cacheReadPer1M": 0.05,
       "blendedPer1M": 0.75
     },
     {
@@ -3642,6 +3657,21 @@
       "inputPer1M": 0.5,
       "outputPer1M": 2.5,
       "cacheReadPer1M": 0.025,
+      "blendedPer1M": 1.0
+    },
+    {
+      "id": "river/river-1-base",
+      "name": "River: River-1 Base",
+      "provider": "river",
+      "isMajorProvider": false,
+      "contextLength": 1048576,
+      "modality": "text->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 0.5,
+      "outputPer1M": 2.5,
+      "cacheReadPer1M": 0.05,
       "blendedPer1M": 1.0
     },
     {
@@ -4106,7 +4136,7 @@
       "isBatchVariant": true,
       "inputPer1M": 0.75,
       "outputPer1M": 3.75,
-      "cacheReadPer1M": null,
+      "cacheReadPer1M": 0.075,
       "blendedPer1M": 1.5
     },
     {
@@ -4303,6 +4333,21 @@
       "outputPer1M": 4.0,
       "cacheReadPer1M": null,
       "blendedPer1M": 1.75
+    },
+    {
+      "id": "z-ai/glm-5.1",
+      "name": "Z.ai: GLM 5.1",
+      "provider": "z-ai",
+      "isMajorProvider": false,
+      "contextLength": 204800,
+      "modality": "text->text",
+      "isFree": false,
+      "isOpenWeight": true,
+      "isBatchVariant": false,
+      "inputPer1M": 1.19,
+      "outputPer1M": 3.74,
+      "cacheReadPer1M": 0.6,
+      "blendedPer1M": 1.8275
     },
     {
       "id": "baidu/ernie-light-dt-1.0-intl",
@@ -5081,7 +5126,7 @@
       "isBatchVariant": false,
       "inputPer1M": 1.5,
       "outputPer1M": 7.5,
-      "cacheReadPer1M": null,
+      "cacheReadPer1M": 0.15,
       "blendedPer1M": 3.0
     },
     {
@@ -5128,21 +5173,6 @@
       "outputPer1M": 7.5,
       "cacheReadPer1M": null,
       "blendedPer1M": 3.0
-    },
-    {
-      "id": "z-ai/glm-5.1",
-      "name": "Z.ai: GLM 5.1",
-      "provider": "z-ai",
-      "isMajorProvider": false,
-      "contextLength": 204800,
-      "modality": "text->text",
-      "isFree": false,
-      "isOpenWeight": true,
-      "isBatchVariant": false,
-      "inputPer1M": 1.95,
-      "outputPer1M": 6.2,
-      "cacheReadPer1M": 0.312,
-      "blendedPer1M": 3.0125
     },
     {
       "id": "z-ai/glm-5.1:tee",
